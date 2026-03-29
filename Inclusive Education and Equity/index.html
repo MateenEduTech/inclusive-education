@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7c6fa0">
+<meta name="description" content="Inclusive Education & Equity Official Framework Reader - NEP 2020 | NCF 2023 | Samagra Shiksha | NCERT">
+<title>Inclusive Education & Equity – Official Framework Reader</title>
+<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="mateen.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --lavender: #8b7fc7;
+  --lavender-light: #e8e4f5;
+  --lavender-mid: #c5bce8;
+  --cream: #faf8f3;
+  --cream-dark: #f0ebe0;
+  --teal: #4a9b8e;
+  --teal-light: #e0f2ef;
+  --gold: #b8963e;
+  --gold-light: #f5edd6;
+  --text-dark: #2c2845;
+  --text-mid: #4a4670;
+  --text-light: #7a7898;
+  --white: #ffffff;
+  --sidebar-w: 300px;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Lato', sans-serif;
+  --shadow: 0 4px 24px rgba(139,127,199,0.12);
+  --shadow-strong: 0 8px 40px rgba(44,40,69,0.15);
+}
+[data-theme="dark"] {
+  --cream: #1a1828;
+  --cream-dark: #221f35;
+  --lavender-light: #2d2850;
+  --teal-light: #1a302d;
+  --gold-light: #2a2310;
+  --text-dark: #e8e4f5;
+  --text-mid: #c5bce8;
+  --text-light: #8b87a8;
+  --white: #1f1d30;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-sans);
+  background:var(--cream);
+  color:var(--text-dark);
+  transition:background 0.3s,color 0.3s;
+  overflow-x:hidden;
+}
+/* PROGRESS BAR */
+#progress-bar{
+  position:fixed;top:0;left:0;height:3px;
+  background:linear-gradient(90deg,var(--lavender),var(--teal));
+  z-index:9999;transition:width 0.1s;
+}
+/* TOP NAV */
+#topnav{
+  position:fixed;top:3px;left:0;right:0;height:56px;
+  background:var(--white);
+  border-bottom:1px solid var(--lavender-light);
+  display:flex;align-items:center;gap:12px;
+  padding:0 20px;z-index:1000;
+  box-shadow:var(--shadow);
+}
+#topnav .brand{
+  font-family:var(--font-serif);
+  font-size:1.2rem;color:var(--text-dark);
+  font-weight:600;flex:1;
+  display:flex;align-items:center;gap:8px;
+}
+#topnav .brand span{color:var(--lavender);}
+#search-input{
+  border:1px solid var(--lavender-mid);
+  border-radius:20px;padding:6px 16px;
+  font-family:var(--font-sans);font-size:0.85rem;
+  background:var(--cream);color:var(--text-dark);
+  outline:none;width:200px;transition:all 0.2s;
+}
+#search-input:focus{border-color:var(--lavender);width:240px;}
+.filter-btn{
+  border:1px solid var(--lavender-mid);
+  border-radius:16px;padding:4px 12px;
+  font-size:0.75rem;cursor:pointer;
+  background:var(--cream);color:var(--text-mid);
+  transition:all 0.2s;font-family:var(--font-sans);
+}
+.filter-btn:hover,.filter-btn.active{
+  background:var(--lavender);color:var(--white);
+  border-color:var(--lavender);
+}
+.icon-btn{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--lavender-light);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;background:var(--cream);
+  color:var(--text-mid);font-size:1rem;transition:all 0.2s;
+}
+.icon-btn:hover{background:var(--lavender-light);}
+#menu-toggle{display:none;}
+/* LAYOUT */
+#layout{display:flex;padding-top:59px;min-height:100vh;}
+/* SIDEBAR */
+#sidebar{
+  width:var(--sidebar-w);
+  background:var(--white);
+  border-right:1px solid var(--lavender-light);
+  position:fixed;top:59px;left:0;
+  height:calc(100vh - 59px);
+  overflow-y:auto;z-index:500;
+  padding:0 0 40px;
+  transition:transform 0.3s;
+}
+#sidebar::-webkit-scrollbar{width:4px;}
+#sidebar::-webkit-scrollbar-track{background:var(--cream);}
+#sidebar::-webkit-scrollbar-thumb{background:var(--lavender-mid);border-radius:2px;}
+.sidebar-header{
+  padding:20px 20px 12px;
+  font-family:var(--font-serif);
+  font-size:0.75rem;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--text-light);
+  border-bottom:1px solid var(--lavender-light);
+  margin-bottom:8px;
+}
+.sidebar-section{margin-bottom:4px;}
+.sidebar-section-title{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 20px;cursor:pointer;
+  font-family:var(--font-sans);font-size:0.82rem;
+  font-weight:700;color:var(--text-dark);
+  text-transform:uppercase;letter-spacing:0.05em;
+  border-left:3px solid transparent;transition:all 0.2s;
+}
+.sidebar-section-title:hover{
+  background:var(--lavender-light);
+  border-left-color:var(--lavender);
+}
+.sidebar-section-title .badge{
+  font-size:0.65rem;padding:2px 7px;border-radius:10px;
+  color:var(--white);font-weight:700;margin-left:auto;
+}
+.badge-nep{background:var(--lavender);}
+.badge-ncf{background:var(--teal);}
+.badge-samagra{background:var(--gold);}
+.badge-ncert{background:#c06070;}
+.sidebar-items{display:none;padding:0 0 4px;}
+.sidebar-items.open{display:block;}
+.sidebar-item{
+  display:block;padding:7px 20px 7px 36px;
+  font-size:0.78rem;color:var(--text-mid);
+  text-decoration:none;transition:all 0.2s;
+  border-left:3px solid transparent;
+  cursor:pointer;
+}
+.sidebar-item:hover,.sidebar-item.active{
+  background:var(--lavender-light);
+  color:var(--lavender);
+  border-left-color:var(--lavender);
+}
+/* MAIN CONTENT */
+#main{
+  margin-left:var(--sidebar-w);
+  flex:1;padding:0;
+  min-height:calc(100vh - 59px);
+}
+/* COVER PAGE */
+#cover{
+  min-height:100vh;
+  background:linear-gradient(145deg,#f0edf8 0%,#faf8f3 40%,#e8f4f2 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:60px 40px;position:relative;overflow:hidden;
+}
+[data-theme="dark"] #cover{
+  background:linear-gradient(145deg,#1e1b30 0%,#1a1828 40%,#1a2825 100%);
+}
+.cover-bg-pattern{
+  position:absolute;inset:0;opacity:0.04;
+  background-image:repeating-linear-gradient(
+    45deg,var(--lavender) 0,var(--lavender) 1px,
+    transparent 0,transparent 50%
+  );background-size:30px 30px;
+}
+.cover-inner{
+  max-width:760px;width:100%;text-align:center;
+  position:relative;z-index:1;
+}
+.cover-emblem{
+  width:80px;height:80px;margin:0 auto 28px;
+  background:linear-gradient(135deg,var(--lavender),var(--teal));
+  border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:2rem;
+  box-shadow:0 8px 32px rgba(139,127,199,0.35);
+}
+.cover-top-label{
+  font-family:var(--font-sans);font-size:0.7rem;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--lavender);margin-bottom:20px;
+}
+.cover-title{
+  font-family:var(--font-serif);font-size:3.4rem;
+  font-weight:700;color:var(--text-dark);
+  line-height:1.15;margin-bottom:12px;
+}
+.cover-title em{color:var(--lavender);font-style:normal;}
+.cover-subtitle{
+  font-family:var(--font-serif);font-size:1.3rem;
+  color:var(--text-mid);font-style:italic;margin-bottom:8px;
+}
+.cover-sources{
+  display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
+  margin:24px 0;
+}
+.cover-source-pill{
+  padding:5px 16px;border-radius:20px;
+  font-size:0.75rem;font-weight:700;letter-spacing:0.05em;
+  border:1.5px solid;
+}
+.cover-divider{
+  width:120px;height:2px;margin:28px auto;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.author-block{
+  display:flex;align-items:center;gap:20px;
+  background:var(--white);border-radius:16px;
+  padding:20px 28px;box-shadow:var(--shadow);
+  max-width:420px;margin:0 auto;
+  border:1px solid var(--lavender-light);
+}
+.author-photo{
+  width:70px;height:70px;border-radius:50%;
+  object-fit:cover;border:3px solid var(--lavender-mid);
+  flex-shrink:0;
+}
+.author-photo-placeholder{
+  width:70px;height:70px;border-radius:50%;
+  background:linear-gradient(135deg,var(--lavender),var(--teal));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;flex-shrink:0;
+  border:3px solid var(--lavender-mid);
+}
+.author-info{text-align:left;}
+.author-name{
+  font-family:var(--font-serif);font-size:1.15rem;
+  font-weight:700;color:var(--text-dark);
+}
+.author-title{
+  font-size:0.78rem;color:var(--text-mid);margin-top:3px;
+}
+.author-org{
+  font-size:0.72rem;color:var(--text-light);margin-top:2px;
+}
+/* CONTENT SECTIONS */
+.content-section{
+  padding:60px 64px;
+  border-bottom:1px solid var(--lavender-light);
+  display:none;
+}
+.content-section.visible{display:block;}
+.section-source-banner{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:20px;
+  font-size:0.72rem;font-weight:700;letter-spacing:0.1em;
+  text-transform:uppercase;margin-bottom:28px;
+  color:var(--white);
+}
+.banner-nep{background:var(--lavender);}
+.banner-ncf{background:var(--teal);}
+.banner-samagra{background:var(--gold);}
+.banner-ncert{background:#c06070;}
+.section-part-heading{
+  font-family:var(--font-serif);font-size:2rem;
+  font-weight:600;color:var(--text-dark);
+  margin-bottom:6px;line-height:1.2;
+}
+.section-part-sub{
+  font-size:0.8rem;color:var(--text-light);
+  letter-spacing:0.08em;text-transform:uppercase;
+  margin-bottom:32px;
+}
+.gold-line{
+  width:60px;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  margin:16px 0 32px;
+}
+/* POLICY BLOCK */
+.policy-block{
+  background:var(--white);
+  border:1px solid var(--lavender-light);
+  border-radius:12px;padding:28px 32px;
+  margin-bottom:24px;
+  border-left:4px solid var(--lavender);
+  box-shadow:var(--shadow);
+}
+.policy-block.teal{border-left-color:var(--teal);}
+.policy-block.gold{border-left-color:var(--gold);}
+.policy-block.rose{border-left-color:#c06070;}
+.policy-heading{
+  font-family:var(--font-serif);font-size:1.3rem;
+  font-weight:600;color:var(--text-dark);
+  margin-bottom:14px;
+  display:flex;align-items:flex-start;gap:10px;
+}
+.policy-number{
+  background:var(--lavender-light);color:var(--lavender);
+  font-family:var(--font-sans);font-size:0.75rem;
+  font-weight:700;padding:3px 9px;border-radius:20px;
+  flex-shrink:0;margin-top:3px;
+}
+.policy-number.teal{background:var(--teal-light);color:var(--teal);}
+.policy-number.gold{background:var(--gold-light);color:var(--gold);}
+.policy-number.rose{background:#fcedef;color:#c06070;}
+.policy-text{
+  font-size:0.9rem;line-height:1.85;
+  color:var(--text-mid);
+}
+.policy-text p{margin-bottom:10px;}
+.policy-text p:last-child{margin-bottom:0;}
+.policy-text ul{margin:8px 0 10px 20px;}
+.policy-text li{margin-bottom:6px;}
+.policy-text strong{color:var(--text-dark);}
+.highlight-box{
+  background:var(--teal-light);
+  border:1px solid rgba(74,155,142,0.25);
+  border-radius:8px;padding:16px 20px;
+  margin-top:14px;font-size:0.87rem;
+  color:var(--text-dark);line-height:1.7;
+}
+.highlight-box.gold-box{
+  background:var(--gold-light);
+  border-color:rgba(184,150,62,0.25);
+}
+/* SVG DIAGRAMS */
+.diagram-container{
+  background:var(--white);border-radius:16px;
+  border:1px solid var(--lavender-light);
+  padding:32px;margin:32px 0;
+  box-shadow:var(--shadow);text-align:center;
+}
+.diagram-title{
+  font-family:var(--font-serif);font-size:1.1rem;
+  font-weight:600;color:var(--text-dark);
+  margin-bottom:24px;
+}
+/* BOOKMARK BTN */
+.bookmark-btn{
+  float:right;background:none;border:1px solid var(--lavender-mid);
+  border-radius:20px;padding:4px 12px;
+  font-size:0.72rem;cursor:pointer;
+  color:var(--text-light);transition:all 0.2s;
+  font-family:var(--font-sans);
+}
+.bookmark-btn:hover,.bookmark-btn.bookmarked{
+  background:var(--gold-light);
+  border-color:var(--gold);color:var(--gold);
+}
+/* SEARCH HIGHLIGHT */
+.search-highlight{
+  background:rgba(184,150,62,0.3);
+  border-radius:2px;padding:0 1px;
+}
+/* READING TIME */
+.reading-meta{
+  font-size:0.72rem;color:var(--text-light);
+  margin-bottom:24px;
+  display:flex;gap:16px;align-items:center;
+}
+/* SECTION DIVIDER */
+.section-part-divider{
+  border:none;height:1px;
+  background:linear-gradient(90deg,var(--lavender-light),transparent);
+  margin:40px 0;
+}
+/* PRINT */
+@media print{
+  #topnav,#sidebar,#progress-bar,.bookmark-btn,
+  .filter-btn,.icon-btn{display:none!important;}
+  #main{margin:0!important;}
+  .content-section{display:block!important;break-inside:avoid;}
+  #cover{min-height:auto!important;page-break-after:always;}
+}
+/* RESPONSIVE */
+@media(max-width:900px){
+  :root{--sidebar-w:260px;}
+  .content-section{padding:40px 32px;}
+  .cover-title{font-size:2.4rem;}
+}
+@media(max-width:680px){
+  #sidebar{transform:translateX(-100%);}
+  #sidebar.open{transform:translateX(0);}
+  #main{margin-left:0!important;}
+  #menu-toggle{display:flex!important;}
+  .cover-title{font-size:1.9rem;}
+  .content-section{padding:32px 20px;}
+  #topnav .filter-btn{display:none;}
+  #search-input{width:140px;}
+  #search-input:focus{width:160px;}
+}
+/* OVERLAY */
+#sidebar-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,0.4);z-index:499;
+}
+#sidebar-overlay.show{display:block;}
+</style>
+</head>
+<body>
+<!-- Progress Bar -->
+<div id="progress-bar" style="width:0%"></div>
+
+<!-- Top Nav -->
+<nav id="topnav">
+  <button class="icon-btn" id="menu-toggle" aria-label="Menu">☰</button>
+  <div class="brand">⚖️ <span>Inclusive</span>&nbsp;Education &amp; Equity</div>
+  <input type="text" id="search-input" placeholder="Search policy text…" oninput="handleSearch(this.value)">
+  <button class="filter-btn active" onclick="filterSource('all',this)">All</button>
+  <button class="filter-btn" onclick="filterSource('nep',this)">NEP</button>
+  <button class="filter-btn" onclick="filterSource('ncf',this)">NCF</button>
+  <button class="filter-btn" onclick="filterSource('samagra',this)">Samagra</button>
+  <button class="filter-btn" onclick="filterSource('ncert',this)">NCERT</button>
+  <button class="icon-btn" onclick="toggleDark()" id="dark-btn" title="Toggle dark mode">🌙</button>
+  <button class="icon-btn" onclick="window.print()" title="Print">🖨️</button>
+</nav>
+
+<div id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- Layout -->
+<div id="layout">
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="sidebar-header">Contents</div>
+  
+  <div class="sidebar-section">
+    <div class="sidebar-section-title" onclick="toggleSection('nep-nav')">
+      <span>Section I</span>
+      <span class="badge badge-nep">NEP 2020</span>
+    </div>
+    <div class="sidebar-items open" id="nep-nav">
+      <span class="sidebar-item" onclick="showSection('s1')">1. SEDGs – Equity Vision</span>
+      <span class="sidebar-item" onclick="showSection('s2')">2. Gender Inclusion Fund</span>
+      <span class="sidebar-item" onclick="showSection('s3')">3. Inclusion of CWSN</span>
+      <span class="sidebar-item" onclick="showSection('s4')">4. Equitable Education</span>
+      <span class="sidebar-item" onclick="showSection('s5')">5. Barrier-Free Access</span>
+      <span class="sidebar-item" onclick="showSection('s6')">6. Scholarships & Support</span>
+      <span class="sidebar-item" onclick="showSection('s7')">7. Multilingual Education</span>
+      <span class="sidebar-item" onclick="showSection('s8')">8. Universal Access</span>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-title" onclick="toggleSection('ncf-nav')">
+      <span>Section II</span>
+      <span class="badge badge-ncf">NCF 2023</span>
+    </div>
+    <div class="sidebar-items" id="ncf-nav">
+      <span class="sidebar-item" onclick="showSection('s9')">9. Diversity in Classroom</span>
+      <span class="sidebar-item" onclick="showSection('s10')">10. Universal Design for Learning</span>
+      <span class="sidebar-item" onclick="showSection('s11')">11. Differentiated Instruction</span>
+      <span class="sidebar-item" onclick="showSection('s12')">12. Multilingual Pedagogy</span>
+      <span class="sidebar-item" onclick="showSection('s13')">13. Inclusive Assessment</span>
+      <span class="sidebar-item" onclick="showSection('s14')">14. Gender Sensitivity</span>
+      <span class="sidebar-item" onclick="showSection('s15')">15. Cultural Inclusivity</span>
+      <span class="sidebar-item" onclick="showSection('s16')">16. Holistic Development</span>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-title" onclick="toggleSection('samagra-nav')">
+      <span>Section III</span>
+      <span class="badge badge-samagra">Samagra</span>
+    </div>
+    <div class="sidebar-items" id="samagra-nav">
+      <span class="sidebar-item" onclick="showSection('s17')">17. CWSN Support Systems</span>
+      <span class="sidebar-item" onclick="showSection('s18')">18. Resource Room Model</span>
+      <span class="sidebar-item" onclick="showSection('s19')">19. Assistive Devices</span>
+      <span class="sidebar-item" onclick="showSection('s20')">20. Inclusive Infrastructure</span>
+      <span class="sidebar-item" onclick="showSection('s21')">21. Community Engagement</span>
+      <span class="sidebar-item" onclick="showSection('s22')">22. Monitoring & Reporting</span>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-title" onclick="toggleSection('ncert-nav')">
+      <span>Section IV</span>
+      <span class="badge badge-ncert">NCERT</span>
+    </div>
+    <div class="sidebar-items" id="ncert-nav">
+      <span class="sidebar-item" onclick="showSection('s23')">23. Gender Issues in Education</span>
+      <span class="sidebar-item" onclick="showSection('s24')">24. Peace Education</span>
+      <span class="sidebar-item" onclick="showSection('s25')">25. Democratic Classroom</span>
+      <span class="sidebar-item" onclick="showSection('s26')">26. Value Education</span>
+      <span class="sidebar-item" onclick="showSection('s27')">27. Environmental Sensitivity</span>
+      <span class="sidebar-item" onclick="showSection('s28')">28. Rights of Children</span>
+      <span class="sidebar-item" onclick="showSection('s29')">29. Social Justice in Education</span>
+      <span class="sidebar-item" onclick="showSection('s30')">30. Inclusive Pedagogy</span>
+    </div>
+  </div>
+
+  <div class="sidebar-section" style="margin-top:12px;border-top:1px solid var(--lavender-light);padding-top:12px;">
+    <div class="sidebar-section-title" onclick="showSection('bookmarks')">
+      ⭐ My Bookmarks
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main id="main">
+
+<!-- COVER PAGE -->
+<section id="cover">
+  <div class="cover-bg-pattern"></div>
+  <div class="cover-inner">
+    <div class="cover-emblem">⚖️</div>
+    <div class="cover-top-label">Official Policy Framework Reader</div>
+    <h1 class="cover-title">Inclusive Education<br><em>&amp; Equity</em></h1>
+    <p class="cover-subtitle">Official Framework Reader</p>
+    <div class="cover-sources">
+      <span class="cover-source-pill" style="color:var(--lavender);border-color:var(--lavender);">NEP 2020</span>
+      <span class="cover-source-pill" style="color:var(--teal);border-color:var(--teal);">NCF 2023</span>
+      <span class="cover-source-pill" style="color:var(--gold);border-color:var(--gold);">Samagra Shiksha</span>
+      <span class="cover-source-pill" style="color:#c06070;border-color:#c06070;">NCERT Papers</span>
+    </div>
+    <div class="cover-divider"></div>
+    <div class="author-block">
+      <img src="data:image/jpeg;base64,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" alt="Dr. Mateen Yousuf" class="author-photo" 
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="author-photo-placeholder" style="display:none">👤</div>
+      <div class="author-info">
+        <div class="author-name">Dr. Mateen Yousuf</div>
+        <div class="author-title">Teacher – School Education Department</div>
+        <div class="author-org">Jammu &amp; Kashmir</div>
+      </div>
+    </div>
+    <p style="margin-top:28px;font-size:0.78rem;color:var(--text-light);">30 Structured Chapters · 4 Policy Sources · Fully Offline</p>
+    <button onclick="showSection('s1')" style="margin-top:20px;background:var(--lavender);color:var(--white);border:none;border-radius:24px;padding:12px 32px;font-family:var(--font-sans);font-size:0.9rem;cursor:pointer;font-weight:700;letter-spacing:0.05em;box-shadow:0 4px 20px rgba(139,127,199,0.4);transition:all 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+      Begin Reading →
+    </button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION I: NEP 2020 -->
+<!-- ═══════════════════════════════════════ -->
+
+<section class="content-section" id="s1" data-source="nep">
+  <div class="section-source-banner banner-nep">📘 NEP 2020 — Section 6</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s1','Socially & Economically Disadvantaged Groups')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~8 min read</span><span>Chapter 1 of 30</span></div>
+  <h2 class="section-part-heading">Socially &amp; Economically Disadvantaged Groups</h2>
+  <p class="section-part-sub">NEP 2020 · Equity &amp; Inclusion Framework</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.1</span>Identifying the Groups</div>
+    <div class="policy-text">
+      <p>The vision of the Policy is to ensure that all students, irrespective of where they live, can participate fully in education and thereby have a fair shot at achieving their goals and contributing to society. This Policy pays particular attention to <strong>Socially and Economically Disadvantaged Groups (SEDGs)</strong> including gender and transgender identities; socio-cultural identities; geographical identities; disabilities; and socio-economic conditions.</p>
+      <p>The intent is that all such groups find an equal footing in education and all forms of discrimination against any of these groups will be actively worked against by the educational system.</p>
+    </div>
+  </div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.2</span>Gender Including Transgender Identities</div>
+    <div class="policy-text">
+      <p>Female and transgender children — including girls, particularly those from scheduled castes and scheduled tribes — face severe social pressure not to attend schools. Patriarchal mindsets and safety concerns often further dissuade parents, particularly in rural areas, from sending girls to schools especially after puberty. Female teachers are often not available in schools. Lack of adequate toilet facilities continues to be a challenge. All of these factors contribute to high dropout rates among female students at the secondary and higher secondary school levels, and indeed girls have lower enrollment and higher dropout rates at every level of education.</p>
+      <p>Transgender children face immense social challenges including rejection and isolation from family and community, bullying and abuse in schools, a curriculum that does not recognize them, and extreme poverty. Their enrollment in schools is far lower than other groups and their dropout rate is far higher.</p>
+    </div>
+  </div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.3</span>Scheduled Castes, Scheduled Tribes &amp; Other Marginalised Groups</div>
+    <div class="policy-text">
+      <p>Historically marginalized communities — Scheduled Castes, Scheduled Tribes, OBCs, Muslims, and other minority communities — have lower participation rates in schooling. Their challenges include higher likelihood of poverty and limited access to good quality schools; children needing to work to support the family; poor representation in good quality schools; cultural differences and linguistic barriers; and lack of role models.</p>
+      <p>Children of migrant workers face additional challenges as they must often change schools when their families move, leading to disrupted learning and higher likelihood of dropping out.</p>
+    </div>
+  </div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.4</span>Education of Children in Urban Deprived Circumstances</div>
+    <div class="policy-text">
+      <p>Children in urban deprived circumstances, including <strong>street and working children</strong>, face unique challenges to quality education. These children may lack permanent addresses (making school enrollment difficult), may have disrupted family situations, may be engaged in child labour, and may face social discrimination and stigma.</p>
+      <p>Cities tend to have some of the most unequal education systems, with high-quality private schools serving affluent children and poorly-resourced government schools serving deprived children. Bridging this gap and providing genuinely good quality government schools to all children regardless of socioeconomic status is the intent of this policy.</p>
+    </div>
+  </div>
+
+  <div class="diagram-container">
+    <div class="diagram-title">Socially &amp; Economically Disadvantaged Groups – Framework</div>
+    <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" style="max-width:580px;width:100%">
+      <defs>
+        <radialGradient id="cg" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#8b7fc7" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#8b7fc7" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="300" cy="160" r="140" fill="url(#cg)" stroke="#c5bce8" stroke-width="1"/>
+      <circle cx="300" cy="160" r="60" fill="#8b7fc7" fill-opacity="0.15" stroke="#8b7fc7" stroke-width="2"/>
+      <text x="300" y="153" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="600" fill="#2c2845">Equitable</text>
+      <text x="300" y="170" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="600" fill="#2c2845">Education</text>
+      <!-- nodes -->
+      <g transform="translate(300,40)"><circle r="30" fill="#e8e4f5" stroke="#8b7fc7" stroke-width="1.5"/><text y="4" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#4a4670">Gender &amp;</text><text y="15" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#4a4670">Transgender</text></g>
+      <g transform="translate(450,110)"><circle r="30" fill="#e0f2ef" stroke="#4a9b8e" stroke-width="1.5"/><text y="4" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#4a4670">SC / ST /</text><text y="15" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#4a4670">OBC</text></g>
+      <g transform="translate(430,230)"><circle r="30" fill="#f5edd6" stroke="#b8963e" stroke-width="1.5"/><text y="4" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#4a4670">Urban</text><text y="15" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#4a4670">Deprived</text></g>
+      <g transform="translate(170,230)"><circle r="30" fill="#fcedef" stroke="#c06070" stroke-width="1.5"/><text y="4" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#4a4670">Migrant</text><text y="15" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#4a4670">Children</text></g>
+      <g transform="translate(150,110)"><circle r="30" fill="#e8e4f5" stroke="#8b7fc7" stroke-width="1.5"/><text y="4" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#4a4670">CWSN</text><text y="15" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#4a4670">Learners</text></g>
+      <!-- lines -->
+      <line x1="300" y1="100" x2="300" y2="70" stroke="#c5bce8" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="355" y1="135" x2="420" y2="117" stroke="#c5bce8" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="345" y1="195" x2="400" y2="215" stroke="#c5bce8" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="255" y1="195" x2="200" y2="215" stroke="#c5bce8" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="245" y1="135" x2="180" y2="117" stroke="#c5bce8" stroke-width="1" stroke-dasharray="4,3"/>
+    </svg>
+  </div>
+
+  <div class="highlight-box">
+    <strong>NEP 2020 Commitment:</strong> "The intent is that all such groups find an equal footing in education and all forms of discrimination against any of these groups will be actively worked against by the educational system."
+  </div>
+</section>
+
+<!-- S2 -->
+<section class="content-section" id="s2" data-source="nep">
+  <div class="section-source-banner banner-nep">📘 NEP 2020 — Section 6.5</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s2','Gender Inclusion Fund')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~5 min read</span><span>Chapter 2 of 30</span></div>
+  <h2 class="section-part-heading">Gender Inclusion Fund</h2>
+  <p class="section-part-sub">NEP 2020 · Equity &amp; Inclusion Framework</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.5</span>Establishing the Fund</div>
+    <div class="policy-text">
+      <p>A <strong>Gender Inclusion Fund</strong> will be established to build the nation's capacity to provide equitable quality education for all girls as well as transgender students. The fund will support programmes for improving school attendance and completion, bridge courses, remedial learning, early childhood care, and other support services for girls and transgender students.</p>
+      <p>The fund will prioritise aspirational districts and areas with low female literacy rates. It will also fund initiatives to reduce patriarchal mindsets in communities, and develop campaigns to educate parents on the importance of girls' education and gender equality.</p>
+    </div>
+  </div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.5.1</span>Kasturba Gandhi Balika Vidyalayas</div>
+    <div class="policy-text">
+      <p>Kasturba Gandhi Balika Vidyalayas (KGBVs) — residential upper primary schools for girls from disadvantaged groups — will be upgraded and expanded. These schools shall be upgraded to Classes 12, in order to give girls the full benefit of continuing to study in a safe environment through higher secondary education.</p>
+      <p>States will be encouraged to set up new KGBVs in areas with low female literacy rates. These schools will have hostels, and their quality and learning outcomes will be monitored carefully.</p>
+    </div>
+  </div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.5.2</span>Improving Access for Girls</div>
+    <div class="policy-text">
+      <p>The Gender Inclusion Fund will also support:</p>
+      <ul>
+        <li>Building and maintaining <strong>safe and adequate sanitation facilities</strong> for girls in all schools.</li>
+        <li>Providing secure transport facilities to girls in areas where schools are not close to home.</li>
+        <li>Providing conditional cash transfers to prevent girl child school dropouts.</li>
+        <li>Running educational campaigns to change societal attitudes towards girls' education and their right to learn.</li>
+        <li>Programmes to address issues of menstrual health and hygiene to reduce the embarrassment-related dropout rate among adolescent girls.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight-box gold-box">
+    <strong>Key Mandate:</strong> The fund will prioritise aspirational districts and areas with low female literacy rates, as well as fund initiatives to reduce patriarchal mindsets in communities.
+  </div>
+</section>
+
+<!-- S3 -->
+<section class="content-section" id="s3" data-source="nep">
+  <div class="section-source-banner banner-nep">📘 NEP 2020 — Section 6.6</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s3','Inclusion of CWSN')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~7 min read</span><span>Chapter 3 of 30</span></div>
+  <h2 class="section-part-heading">Inclusion of Children with Special Needs (CWSN)</h2>
+  <p class="section-part-sub">NEP 2020 · Disability &amp; Inclusive Education</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.6</span>Educational Access for the Differently-Abled</div>
+    <div class="policy-text">
+      <p>Children with disabilities are among the most marginalised groups in terms of educational access. This Policy envisions enabling all children with disabilities to fully participate in the education process, with education of the highest quality, from school through higher education. This includes individuals with physical disabilities, cognitive disabilities, emotional and behavioural disorders, and those with learning disabilities.</p>
+      <p>The Rights of Persons with Disabilities Act 2016 (RPwD Act 2016) recognises 21 types of disabilities. It specifies that all government-funded educational institutions must adhere to the principle of <strong>inclusive education</strong>.</p>
+    </div>
+  </div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.6.1</span>Cross-disability Training and Support</div>
+    <div class="policy-text">
+      <p>Teachers will be trained in teaching children with disabilities, particularly through cross-disability training in basic disability pedagogy, to ensure that all teachers are able to properly identify different forms of disabilities and support children with disabilities in their classrooms.</p>
+      <p>Special educators will be trained in each category of disability as specified in the RPwD Act 2016, and each school will be provided with appropriate support structures.</p>
+    </div>
+  </div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.6.2</span>Appropriate Facilities &amp; Technology</div>
+    <div class="policy-text">
+      <p>The appropriate use of technology will be made to enable students with disabilities to learn more comfortably and effectively. This includes assistive devices, digital tools, and applications that support various disabilities. All educational institutions will be required to have <strong>barrier-free access</strong> and appropriate physical infrastructure accommodating the needs of children with different disabilities.</p>
+      <p>Braille textbooks and audio books will be made available at the appropriate time for visually impaired children. Sign language will be supported for the hearing impaired.</p>
+    </div>
+  </div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.6.3</span>Inclusion through the Mainstream</div>
+    <div class="policy-text">
+      <p>The Policy emphasises that children with disabilities and diverse abilities must have equal access to and participation in mainstream education. This means that special schools and special units in mainstream schools will work together with mainstream teachers through a robust mechanism to enable genuine <strong>inclusion rather than mere integration</strong>.</p>
+      <p>National Curriculum Framework for school education will include specific guidance on inclusive approaches to education for all teachers.</p>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Rights-Based Approach:</strong> The Rights of Persons with Disabilities Act 2016 recognises 21 types of disabilities and mandates inclusive education across all government-funded educational institutions.
+  </div>
+</section>
+
+<!-- S4 -->
+<section class="content-section" id="s4" data-source="nep">
+  <div class="section-source-banner banner-nep">📘 NEP 2020 — Section 6.7</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s4','Equitable & Inclusive Education')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~6 min read</span><span>Chapter 4 of 30</span></div>
+  <h2 class="section-part-heading">Equitable &amp; Inclusive Education for All</h2>
+  <p class="section-part-sub">NEP 2020 · Universal Education Vision</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.7</span>The Fundamental Principle</div>
+    <div class="policy-text">
+      <p>The guiding principle of NEP 2020 is that education is a <strong>fundamental right and a public good</strong>. The State has an obligation to ensure equitable quality education to all children. The right to education includes not just enrolment but quality education that enables all children to achieve their full potential.</p>
+      <p>Achieving this goal requires ensuring educational access to all children irrespective of their social, cultural, economic background, location, ability, and disability status. This requires addressing structural inequalities that have historically prevented many children from accessing and completing good quality education.</p>
+    </div>
+  </div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.7.1</span>Special Education Zones</div>
+    <div class="policy-text">
+      <p><strong>Special Education Zones</strong> will be declared in areas with high tribal, scheduled caste, and minority populations, as well as aspirational districts, to provide increased concentration of effort and resources in those areas. These Special Education Zones will be provided with additional teachers, additional funding, additional educational materials and technology, in order to improve educational access and quality in areas most requiring attention.</p>
+    </div>
+  </div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.7.2</span>Achieving Universal Education</div>
+    <div class="policy-text">
+      <p>The aspiration of NEP 2020 is to achieve universal foundational literacy and numeracy in primary schools, universal access and enrolment in quality education from early childhood through Class 12, and universal achievement of fundamental competencies for all students.</p>
+      <p>Every child in India, regardless of where they are born or what their social status may be, must be able to access the same quality of education. This will require not just removal of barriers but actively working to ensure that historically underserved communities find the education system working FOR them, not against them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S5 -->
+<section class="content-section" id="s5" data-source="nep">
+  <div class="section-source-banner banner-nep">📘 NEP 2020 — Section 6.8</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s5','Barrier-Free Access')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~5 min read</span><span>Chapter 5 of 30</span></div>
+  <h2 class="section-part-heading">Barrier-Free Access to Education</h2>
+  <p class="section-part-sub">NEP 2020 · Infrastructure &amp; Accessibility</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.8</span>Physical Accessibility</div>
+    <div class="policy-text">
+      <p>All educational institutions must have barrier-free access and appropriate physical infrastructure accommodating the needs of children with different disabilities. This includes ramps, handrails, accessible toilets, Braille signage, and other physical features that enable children with physical disabilities to navigate and use school facilities independently.</p>
+      <p>All new construction must comply with accessibility norms. Existing buildings will be retrofitted to ensure accessibility as part of School Infrastructure Fund activities.</p>
+    </div>
+  </div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.8.1</span>Digital Accessibility</div>
+    <div class="policy-text">
+      <p>All digital educational resources must be accessible to children with disabilities. This includes screen reader compatibility, captioned videos, audio descriptions for images, and other features that make digital content accessible to children with visual, hearing, and other impairments.</p>
+      <p>DIKSHA — the national digital infrastructure for education — will include accessibility features as a core design requirement, not an afterthought.</p>
+    </div>
+  </div>
+
+  <div class="diagram-container">
+    <div class="diagram-title">Barrier-Free Access Model</div>
+    <svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" style="max-width:540px;width:100%">
+      <rect x="20" y="20" width="520" height="240" rx="12" fill="none" stroke="#e8e4f5" stroke-width="1.5"/>
+      <text x="280" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="600" fill="#2c2845">Barrier-Free Educational Environment</text>
+      <!-- 4 pillars -->
+      <rect x="40" y="65" width="110" height="160" rx="8" fill="#e8e4f5"/>
+      <text x="95" y="135" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#4a4670" font-weight="600">Physical</text>
+      <text x="95" y="150" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#7a7898">Ramps, Rails</text>
+      <text x="95" y="163" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#7a7898">Toilets, Paths</text>
+      <text x="95" y="90" text-anchor="middle" font-size="22">♿</text>
+      <rect x="165" y="65" width="110" height="160" rx="8" fill="#e0f2ef"/>
+      <text x="220" y="135" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#4a4670" font-weight="600">Digital</text>
+      <text x="220" y="150" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#7a7898">Screen Readers</text>
+      <text x="220" y="163" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#7a7898">Captions, Audio</text>
+      <text x="220" y="90" text-anchor="middle" font-size="22">💻</text>
+      <rect x="290" y="65" width="110" height="160" rx="8" fill="#f5edd6"/>
+      <text x="345" y="135" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#4a4670" font-weight="600">Curricular</text>
+      <text x="345" y="150" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#7a7898">Braille Books</text>
+      <text x="345" y="163" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#7a7898">Sign Language</text>
+      <text x="345" y="90" text-anchor="middle" font-size="22">📚</text>
+      <rect x="415" y="65" width="110" height="160" rx="8" fill="#fcedef"/>
+      <text x="470" y="135" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#4a4670" font-weight="600">Attitudinal</text>
+      <text x="470" y="150" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#7a7898">Training</text>
+      <text x="470" y="163" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#7a7898">Sensitisation</text>
+      <text x="470" y="90" text-anchor="middle" font-size="22">🤝</text>
+    </svg>
+  </div>
+</section>
+
+<!-- S6 -->
+<section class="content-section" id="s6" data-source="nep">
+  <div class="section-source-banner banner-nep">📘 NEP 2020 — Section 6.9</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s6','Scholarships & Support')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~5 min read</span><span>Chapter 6 of 30</span></div>
+  <h2 class="section-part-heading">Scholarships &amp; Support Mechanisms</h2>
+  <p class="section-part-sub">NEP 2020 · Financial Inclusion</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.9</span>Merit-cum-Means Scholarships</div>
+    <div class="policy-text">
+      <p>A substantial increase in the number and amount of merit-cum-means based scholarships will be made available to students from SEDGs to support their studies. The National Scholarship Portal will be strengthened to ensure that scholarships reach the most deserving students in a timely and transparent manner.</p>
+      <p>States will be encouraged to establish similar scholarship programmes to ensure that no student drops out of education for financial reasons.</p>
+    </div>
+  </div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.9.1</span>Incentives &amp; Conditional Transfers</div>
+    <div class="policy-text">
+      <p>Conditional cash transfer programmes will be used to incentivise school enrolment and attendance, particularly for girls from disadvantaged groups. Free school meals, uniforms, and textbooks will be provided to all children from SEDGs.</p>
+      <p>The <strong>Pradhan Mantri Poshan Shakti Nirman</strong> (PM-POSHAN) scheme, which provides free mid-day meals to school children, will be expanded to cover all children in the school system from pre-primary through secondary education.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S7 -->
+<section class="content-section" id="s7" data-source="nep">
+  <div class="section-source-banner banner-nep">📘 NEP 2020 — Section 4.11</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s7','Multilingual Education')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~6 min read</span><span>Chapter 7 of 30</span></div>
+  <h2 class="section-part-heading">Multilingual Education &amp; Mother Tongue</h2>
+  <p class="section-part-sub">NEP 2020 · Language Policy</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">4.11</span>The Three-Language Formula</div>
+    <div class="policy-text">
+      <p>The three-language formula will continue to be implemented in its spirit — providing flexibility in the languages taught to states, regions, and of course students, so long as at least two of the three languages are native to India. This decision will be left to the states, regions, and students — so long as the requirement of exposure to three languages is met.</p>
+    </div>
+  </div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">4.11.1</span>Mother Tongue as Medium of Instruction</div>
+    <div class="policy-text">
+      <p>Wherever possible, the medium of instruction until at least Grade 5, but preferably till Grade 8 and beyond, will be the <strong>home language/mother tongue/local language/regional language</strong>. This will be followed by both public and private schools. After that, the home/local language shall continue to be taught as a language wherever possible.</p>
+      <p>Children learn best and grasp non-trivial concepts most quickly in their home language. The decision on what language to use as medium of instruction up to Grade 8 will follow this principle. Excellent bilingual textbooks and teaching-learning materials will be developed.</p>
+    </div>
+  </div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">4.11.2</span>Sanskrit and Tribal Languages</div>
+    <div class="policy-text">
+      <p>Sanskrit will be offered at all levels of school and higher education as an important, enriching option for students and the language will be mainstreamed. Other classical languages and tribal languages will be supported through high-quality teaching and materials.</p>
+      <p>All tribal languages will be mapped as part of a national and state effort to ensure that education is available in mother tongue for tribal children, an initiative that will be linked to the <strong>Tribal Education Mission</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S8 -->
+<section class="content-section" id="s8" data-source="nep">
+  <div class="section-source-banner banner-nep">📘 NEP 2020 — Section 6.1</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s8','Universal Access Mandate')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~5 min read</span><span>Chapter 8 of 30</span></div>
+  <h2 class="section-part-heading">Universal Access Mandate</h2>
+  <p class="section-part-sub">NEP 2020 · Access &amp; Participation</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.1</span>The 100% GER Goal</div>
+    <div class="policy-text">
+      <p>The NEP 2020 sets a goal of achieving <strong>100% Gross Enrolment Ratio (GER)</strong> in school education from pre-primary to secondary level by 2030. This will require a massive effort to build additional school capacity, retain more students in school, and bring back students who have dropped out.</p>
+      <p>The NER at the foundational level (ages 3–8) will be raised to 100%. Universal access to high quality early childhood care and education to all children between the ages 3 and 6 years will be ensured by 2030.</p>
+    </div>
+  </div>
+
+  <div class="policy-block">
+    <div class="policy-heading"><span class="policy-number">6.1.1</span>Out-of-School Children</div>
+    <div class="policy-text">
+      <p>About 3.22 crore children in the age group of 6-18 years are still out of school. The Policy envisions bringing all these children back to school through a combination of measures: mapping of out-of-school children, creating pathways for re-entry into schooling, bridge courses, flexible schooling options for working children, and robust systems for tracking children and preventing dropout.</p>
+      <p><strong>Open Schooling</strong> through the National Institute of Open Schooling (NIOS) will be further strengthened to provide education to older out-of-school children through flexible, need-based curricula.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION II: NCF 2023 -->
+<!-- ═══════════════════════════════════════ -->
+
+<section class="content-section" id="s9" data-source="ncf">
+  <div class="section-source-banner banner-ncf">🌿 NCF 2023 — Part B, Chapter 3</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s9','Diversity in Classroom')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~7 min read</span><span>Chapter 9 of 30</span></div>
+  <h2 class="section-part-heading">Diversity in the Classroom</h2>
+  <p class="section-part-sub">NCF 2023 · Inclusive Classroom Framework</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block teal">
+    <div class="policy-heading"><span class="policy-number teal">B3.1</span>Recognising Diversity as a Resource</div>
+    <div class="policy-text">
+      <p>Every classroom is characterised by diversity — diversity in terms of language, culture, socio-economic background, gender, cognitive ability, learning styles, and disability. NCF 2023 envisions a classroom in which this diversity is recognised, valued, and used as a <strong>resource for learning</strong>, rather than as a challenge to be managed.</p>
+      <p>Teachers need to understand that children come to school with a rich fund of knowledge, experiences, and skills developed at home and in their communities. This out-of-school knowledge is a valuable resource that needs to be respected, built upon, and integrated into classroom learning.</p>
+    </div>
+  </div>
+
+  <div class="policy-block teal">
+    <div class="policy-heading"><span class="policy-number teal">B3.2</span>Language Diversity</div>
+    <div class="policy-text">
+      <p>India's classrooms are characterised by enormous linguistic diversity. Children come to school speaking a wide range of home languages and dialects, which may be different from the language of instruction. Teachers should treat this linguistic diversity as a resource — enabling multilingual interactions, using the children's home languages as a bridge to the language of instruction, and explicitly valuing linguistic diversity in the classroom.</p>
+      <p>Children should never be made to feel ashamed or embarrassed about speaking their home language or dialect. Their linguistic identities are fundamental to who they are.</p>
+    </div>
+  </div>
+
+  <div class="policy-block teal">
+    <div class="policy-heading"><span class="policy-number teal">B3.3</span>Cultural Diversity</div>
+    <div class="policy-text">
+      <p>India is one of the most culturally diverse countries in the world, and this diversity is reflected in our classrooms. The curriculum and pedagogy must reflect and celebrate this cultural diversity. Teachers should draw on the cultural knowledge, traditions, practices, stories, and art forms of children from diverse communities to enrich classroom learning.</p>
+      <p>All cultural traditions should be treated with equal respect. Teachers should be careful not to present any one cultural tradition as the norm and others as exotic or deviant.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S10 -->
+<section class="content-section" id="s10" data-source="ncf">
+  <div class="section-source-banner banner-ncf">🌿 NCF 2023 — Part B, Chapter 3.4</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s10','Universal Design for Learning')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~7 min read</span><span>Chapter 10 of 30</span></div>
+  <h2 class="section-part-heading">Universal Design for Learning (UDL)</h2>
+  <p class="section-part-sub">NCF 2023 · Inclusive Pedagogy</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block teal">
+    <div class="policy-heading"><span class="policy-number teal">B3.4</span>Principles of UDL</div>
+    <div class="policy-text">
+      <p><strong>Universal Design for Learning (UDL)</strong> is a framework for designing curriculum and instruction that is flexible and accommodating to all learners. UDL is based on three core principles:</p>
+      <ul>
+        <li><strong>Multiple Means of Representation:</strong> Presenting information in multiple formats — visual, auditory, tactile — so that all learners can access it.</li>
+        <li><strong>Multiple Means of Action and Expression:</strong> Allowing learners to demonstrate their understanding in multiple ways — through writing, drawing, oral presentation, performance, and so on.</li>
+        <li><strong>Multiple Means of Engagement:</strong> Providing multiple ways to motivate and engage learners — through choice, challenge, collaboration, and connection to real life.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="policy-block teal">
+    <div class="policy-heading"><span class="policy-number teal">B3.4.1</span>Proactive Design</div>
+    <div class="policy-text">
+      <p>UDL requires proactive — not reactive — design of the curriculum and classroom. Rather than designing for the "average" student and then making accommodations for students with special needs, UDL designs from the outset to be accessible and appropriate for all learners.</p>
+      <p>This proactive approach benefits not only students with disabilities, but all learners. When materials are presented in multiple formats, when assessment allows for multiple modes of expression, and when engagement is supported in multiple ways, all learners benefit.</p>
+    </div>
+  </div>
+
+  <div class="diagram-container">
+    <div class="diagram-title">Universal Design for Learning — Three Principles</div>
+    <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" style="max-width:540px;width:100%">
+      <rect x="30" y="30" width="150" height="160" rx="10" fill="#e0f2ef" stroke="#4a9b8e" stroke-width="1.5"/>
+      <text x="105" y="60" text-anchor="middle" font-size="24">🖼️</text>
+      <text x="105" y="88" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="600" fill="#2c4a47">Multiple Means</text>
+      <text x="105" y="104" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="600" fill="#2c4a47">of Representation</text>
+      <text x="105" y="124" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#4a4670">Visual · Auditory</text>
+      <text x="105" y="137" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#4a4670">Tactile · Textual</text>
+      <rect x="205" y="30" width="150" height="160" rx="10" fill="#e8e4f5" stroke="#8b7fc7" stroke-width="1.5"/>
+      <text x="280" y="60" text-anchor="middle" font-size="24">✏️</text>
+      <text x="280" y="88" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="600" fill="#2c2845">Multiple Means of</text>
+      <text x="280" y="104" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="600" fill="#2c2845">Action &amp; Expression</text>
+      <text x="280" y="124" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#4a4670">Writing · Drawing</text>
+      <text x="280" y="137" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#4a4670">Oral · Performance</text>
+      <rect x="380" y="30" width="150" height="160" rx="10" fill="#f5edd6" stroke="#b8963e" stroke-width="1.5"/>
+      <text x="455" y="60" text-anchor="middle" font-size="24">💡</text>
+      <text x="455" y="88" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="600" fill="#2c2010">Multiple Means</text>
+      <text x="455" y="104" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="600" fill="#2c2010">of Engagement</text>
+      <text x="455" y="124" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#4a4670">Choice · Challenge</text>
+      <text x="455" y="137" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#4a4670">Collaboration</text>
+    </svg>
+  </div>
+</section>
+
+<!-- S11 -->
+<section class="content-section" id="s11" data-source="ncf">
+  <div class="section-source-banner banner-ncf">🌿 NCF 2023 — Part B, Chapter 3.5</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s11','Differentiated Instruction')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~6 min read</span><span>Chapter 11 of 30</span></div>
+  <h2 class="section-part-heading">Differentiated Instruction</h2>
+  <p class="section-part-sub">NCF 2023 · Classroom Practice</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block teal">
+    <div class="policy-heading"><span class="policy-number teal">B3.5</span>Responding to Diverse Learning Needs</div>
+    <div class="policy-text">
+      <p><strong>Differentiated instruction</strong> means tailoring instruction to meet the individual needs of each learner. NCF 2023 recognises that learners differ in their readiness, interests, and learning profiles, and that effective teachers adjust what they teach, how they teach, and how they assess accordingly.</p>
+      <p>Differentiation is not about having different curricula for different students — the learning goals remain the same. It is about providing different pathways to help each student achieve those common goals.</p>
+    </div>
+  </div>
+
+  <div class="policy-block teal">
+    <div class="policy-heading"><span class="policy-number teal">B3.5.1</span>Strategies for Differentiation</div>
+    <div class="policy-text">
+      <p>Effective strategies for differentiated instruction include:</p>
+      <ul>
+        <li><strong>Flexible grouping:</strong> Varying the composition of small groups so that children sometimes work with students of similar ability, sometimes with students of mixed ability, and sometimes independently.</li>
+        <li><strong>Tiered activities:</strong> Designing activities that address the same learning objectives but at different levels of complexity or abstractness.</li>
+        <li><strong>Scaffolding:</strong> Providing temporary support — such as hints, partial outlines, graphic organisers — to enable students to engage with more challenging material.</li>
+        <li><strong>Choice boards:</strong> Providing students with a range of activities from which they can choose based on their interests and learning styles.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- S12 -->
+<section class="content-section" id="s12" data-source="ncf">
+  <div class="section-source-banner banner-ncf">🌿 NCF 2023 — Part B, Chapter 3.6</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s12','Multilingual Pedagogy')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~5 min read</span><span>Chapter 12 of 30</span></div>
+  <h2 class="section-part-heading">Multilingual Pedagogy</h2>
+  <p class="section-part-sub">NCF 2023 · Language in Education</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block teal">
+    <div class="policy-heading"><span class="policy-number teal">B3.6</span>Embracing Multilingualism</div>
+    <div class="policy-text">
+      <p>NCF 2023 advocates a <strong>multilingual approach to teaching and learning</strong> that values all languages present in the classroom and leverages the linguistic diversity of children as a pedagogic resource. This involves using children's home languages as bridges to the language of instruction, creating multilingual spaces in the classroom, and celebrating linguistic diversity.</p>
+      <p>Teachers should adopt a 'translanguaging' approach — allowing children to use all their linguistic resources (including their home languages and dialects) to engage with and express their understanding of content. Moving between languages is a cognitively sophisticated activity that should be encouraged, not suppressed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S13 -->
+<section class="content-section" id="s13" data-source="ncf">
+  <div class="section-source-banner banner-ncf">🌿 NCF 2023 — Part B, Chapter 3.7</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s13','Inclusive Assessment')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~6 min read</span><span>Chapter 13 of 30</span></div>
+  <h2 class="section-part-heading">Inclusive Assessment</h2>
+  <p class="section-part-sub">NCF 2023 · Assessment Reform</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block teal">
+    <div class="policy-heading"><span class="policy-number teal">B3.7</span>Assessment That Supports All Learners</div>
+    <div class="policy-text">
+      <p>Assessment must be inclusive — meaning it must be designed to assess what students know and can do, rather than to systematically disadvantage certain groups of students. Inclusive assessment recognises that students differ in how they best demonstrate their understanding, and provides <strong>multiple modes of assessment</strong> to give all students a fair opportunity.</p>
+      <p>Students with disabilities should have access to appropriate accommodations in assessments — additional time, scribes, enlarged print, alternative formats — as a right, not an exception.</p>
+    </div>
+  </div>
+
+  <div class="policy-block teal">
+    <div class="policy-heading"><span class="policy-number teal">B3.7.1</span>Formative Over Summative</div>
+    <div class="policy-text">
+      <p>NCF 2023 places particular emphasis on <strong>formative assessment</strong> — ongoing assessment integrated into teaching and learning — rather than end-of-year summative tests. Formative assessment enables teachers to identify learning gaps in time to address them, and to adjust their teaching to meet the needs of all learners.</p>
+      <p>Regular observation, portfolios, projects, oral questioning, and peer-and-self assessment are all forms of formative assessment that NCF 2023 advocates.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S14 -->
+<section class="content-section" id="s14" data-source="ncf">
+  <div class="section-source-banner banner-ncf">🌿 NCF 2023 — Part B, Chapter 3.8</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s14','Gender Sensitivity')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~6 min read</span><span>Chapter 14 of 30</span></div>
+  <h2 class="section-part-heading">Gender Sensitivity in Schooling</h2>
+  <p class="section-part-sub">NCF 2023 · Gender &amp; Education</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block teal">
+    <div class="policy-heading"><span class="policy-number teal">B3.8</span>Gender-Sensitive Curriculum and Pedagogy</div>
+    <div class="policy-text">
+      <p>The curriculum must be gender-sensitive — meaning it must avoid reinforcing gender stereotypes, include the contributions of women and other genders to history, science, arts, and culture, and develop in students a critical consciousness about gender inequalities in society.</p>
+      <p>Teachers must examine their own assumptions and biases about gender, and ensure that their interactions with students — their expectations, the way they ask questions, the activities they assign — treat all students equally regardless of gender.</p>
+    </div>
+  </div>
+
+  <div class="policy-block teal">
+    <div class="policy-heading"><span class="policy-number teal">B3.8.1</span>Creating Gender-Safe Schools</div>
+    <div class="policy-text">
+      <p>Schools must be <strong>physically and psychologically safe</strong> for students of all genders. This requires clear and well-enforced policies against sexual harassment, bullying, and gender-based violence; adequate and safe sanitation facilities for all genders; and a school culture in which all students feel respected and valued regardless of their gender identity or expression.</p>
+      <p>Transgender students and students who do not conform to binary gender norms must be treated with particular care and sensitivity. Teachers must be sensitised to the specific challenges faced by transgender and gender non-conforming students.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S15 -->
+<section class="content-section" id="s15" data-source="ncf">
+  <div class="section-source-banner banner-ncf">🌿 NCF 2023 — Part B, Chapter 3.9</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s15','Cultural Inclusivity')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~5 min read</span><span>Chapter 15 of 30</span></div>
+  <h2 class="section-part-heading">Cultural Inclusivity</h2>
+  <p class="section-part-sub">NCF 2023 · Multicultural Education</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block teal">
+    <div class="policy-heading"><span class="policy-number teal">B3.9</span>Celebrating India's Diversity</div>
+    <div class="policy-text">
+      <p>India's extraordinary cultural diversity — its many languages, religions, art forms, traditions, and ways of life — is a source of national strength. NCF 2023 envisions a curriculum that <strong>celebrates and explores this diversity</strong>, helping students to understand and appreciate the richness of India's cultural heritage.</p>
+      <p>The curriculum should include content from diverse regional, tribal, and minority cultures, not just mainstream and dominant cultures. Art forms, stories, historical figures, and knowledge systems from marginalised communities should be given equal prominence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S16 -->
+<section class="content-section" id="s16" data-source="ncf">
+  <div class="section-source-banner banner-ncf">🌿 NCF 2023 — Part A, Chapter 2</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s16','Holistic Development')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~6 min read</span><span>Chapter 16 of 30</span></div>
+  <h2 class="section-part-heading">Holistic Development of the Child</h2>
+  <p class="section-part-sub">NCF 2023 · Child-Centred Education</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block teal">
+    <div class="policy-heading"><span class="policy-number teal">A2.1</span>Cognitive, Affective, and Psychomotor Development</div>
+    <div class="policy-text">
+      <p>NCF 2023 is premised on a vision of education that develops the <strong>whole child</strong> — cognitively, emotionally, socially, and physically. Education is not just about academic achievement; it is about enabling each child to become a complete human being who can lead a meaningful and fulfilled life.</p>
+      <p>Holistic development requires attention to the cognitive, affective, and psychomotor domains of learning. It requires schools to attend to children's emotional wellbeing and social development, not just their academic achievement.</p>
+    </div>
+  </div>
+
+  <div class="policy-block teal">
+    <div class="policy-heading"><span class="policy-number teal">A2.2</span>The Role of Play and Arts</div>
+    <div class="policy-text">
+      <p>Play is the natural mode of learning for young children. NCF 2023 emphasises play-based learning in the early years, and advocates that play, art, music, drama, and sports remain integral to education throughout school. These activities are not extras or rewards — they are essential to holistic development and to children's wellbeing and joy in learning.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION III: SAMAGRA SHIKSHA -->
+<!-- ═══════════════════════════════════════ -->
+
+<section class="content-section" id="s17" data-source="samagra">
+  <div class="section-source-banner banner-samagra">🏛️ Samagra Shiksha — Inclusive Education Module</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s17','CWSN Support Systems')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~8 min read</span><span>Chapter 17 of 30</span></div>
+  <h2 class="section-part-heading">CWSN Support Systems</h2>
+  <p class="section-part-sub">Samagra Shiksha · Inclusive Education</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block gold">
+    <div class="policy-heading"><span class="policy-number gold">IE.1</span>Comprehensive Support for CWSN</div>
+    <div class="policy-text">
+      <p>Samagra Shiksha provides a comprehensive package of support for Children with Special Needs (CWSN) to ensure their full participation in quality education. The support encompasses identification and assessment, teacher training, provision of assistive devices, resource support, and barrier-free infrastructure.</p>
+      <p>Under Samagra Shiksha, every Child with Special Need (CWSN) in the age group of 6-18 years must be identified, assessed, enrolled, and supported to complete their education to Class XII level.</p>
+    </div>
+  </div>
+
+  <div class="policy-block gold">
+    <div class="policy-heading"><span class="policy-number gold">IE.1.1</span>Identification and Assessment</div>
+    <div class="policy-text">
+      <p>Early identification of children with disabilities is critical for timely intervention. Samagra Shiksha supports:</p>
+      <ul>
+        <li>Annual school health check-ups and disability screening camps</li>
+        <li>House-to-house surveys to identify out-of-school CWSN</li>
+        <li>Medical assessment camps at the block/district level</li>
+        <li>Specialised assessment by psychologists and special educators</li>
+        <li>Issue of disability certificates to enable access to support services</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="policy-block gold">
+    <div class="policy-heading"><span class="policy-number gold">IE.1.2</span>Special Educators and Support Teachers</div>
+    <div class="policy-text">
+      <p>Samagra Shiksha provides for <strong>special educators/itinerant teachers</strong> to support CWSN in mainstream schools. These special educators are responsible for identifying the learning needs of CWSN, developing Individualised Education Plans (IEPs), adapting curriculum and materials, providing direct instruction, and supporting mainstream teachers in inclusive practices.</p>
+      <p>At least one special educator per 8-10 CWSN is the norm, providing both resource room support and classroom support to CWSN in mainstream schools.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S18 -->
+<section class="content-section" id="s18" data-source="samagra">
+  <div class="section-source-banner banner-samagra">🏛️ Samagra Shiksha — IE Module, Section 4</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s18','Resource Room Model')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~6 min read</span><span>Chapter 18 of 30</span></div>
+  <h2 class="section-part-heading">Resource Room Model</h2>
+  <p class="section-part-sub">Samagra Shiksha · CWSN Support Infrastructure</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block gold">
+    <div class="policy-heading"><span class="policy-number gold">IE.4</span>Resource Rooms in Schools</div>
+    <div class="policy-text">
+      <p>A <strong>Resource Room</strong> is a designated space in a mainstream school, staffed by a special educator, where children with disabilities can receive specialised instruction and support. The resource room serves as a hub of inclusive education support in the school, providing:</p>
+      <ul>
+        <li>Individualised instruction for CWSN in specific academic skills</li>
+        <li>Storage and management of assistive devices and adapted materials</li>
+        <li>A space for assessment, consultation, and planning</li>
+        <li>Training and guidance for mainstream teachers on inclusive practices</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="policy-block gold">
+    <div class="policy-heading"><span class="policy-number gold">IE.4.1</span>Individualised Education Plans (IEPs)</div>
+    <div class="policy-text">
+      <p>Every CWSN enrolled in a school must have an <strong>Individualised Education Plan (IEP)</strong> — a documented plan developed by the special educator in consultation with the mainstream teacher and the parents/caregivers of the child. The IEP specifies the child's current level of performance, annual goals, the services to be provided, how progress will be measured, and any accommodations or modifications needed.</p>
+      <p>IEPs are reviewed and updated at least annually, and parents/caregivers are meaningfully involved in the IEP process.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S19 -->
+<section class="content-section" id="s19" data-source="samagra">
+  <div class="section-source-banner banner-samagra">🏛️ Samagra Shiksha — IE Module, Section 5</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s19','Assistive Devices')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~5 min read</span><span>Chapter 19 of 30</span></div>
+  <h2 class="section-part-heading">Assistive Devices &amp; Technology</h2>
+  <p class="section-part-sub">Samagra Shiksha · CWSN Support</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block gold">
+    <div class="policy-heading"><span class="policy-number gold">IE.5</span>Provision of Assistive Devices</div>
+    <div class="policy-text">
+      <p>Samagra Shiksha provides funding for the procurement and distribution of <strong>assistive devices</strong> to CWSN. The types of assistive devices supported include:</p>
+      <ul>
+        <li>Hearing aids and cochlear implants for children with hearing impairment</li>
+        <li>Low vision aids (magnifiers, spectacles) for children with visual impairment</li>
+        <li>Braille kits, slates, and styluses for blind children</li>
+        <li>Wheelchairs, tricycles, crutches, and calipers for children with locomotor disability</li>
+        <li>Augmentative and Alternative Communication (AAC) devices for children with speech and language difficulties</li>
+        <li>Adapted keyboards, touchscreens, and other ICT accessories for children with multiple disabilities</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- S20 -->
+<section class="content-section" id="s20" data-source="samagra">
+  <div class="section-source-banner banner-samagra">🏛️ Samagra Shiksha — IE Module, Section 6</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s20','Inclusive Infrastructure')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~5 min read</span><span>Chapter 20 of 30</span></div>
+  <h2 class="section-part-heading">Inclusive Infrastructure</h2>
+  <p class="section-part-sub">Samagra Shiksha · Physical Accessibility</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block gold">
+    <div class="policy-heading"><span class="policy-number gold">IE.6</span>Infrastructure Norms for Inclusivity</div>
+    <div class="policy-text">
+      <p>Samagra Shiksha mandates the creation of <strong>barrier-free physical infrastructure</strong> in all government schools. The infrastructure norms include:</p>
+      <ul>
+        <li>Ramps with handrails at all entrance points</li>
+        <li>Accessible toilets (one per school) with grab bars and adequate space</li>
+        <li>Tactile paths on school grounds for visually impaired students</li>
+        <li>Lifts or ramps in multi-storey school buildings</li>
+        <li>Accessible drinking water facilities at reachable heights</li>
+        <li>Wide doorways in classrooms (minimum 90 cm)</li>
+        <li>Anti-skid flooring in corridors and classrooms</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- S21 -->
+<section class="content-section" id="s21" data-source="samagra">
+  <div class="section-source-banner banner-samagra">🏛️ Samagra Shiksha — IE Module, Section 7</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s21','Community Engagement')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~6 min read</span><span>Chapter 21 of 30</span></div>
+  <h2 class="section-part-heading">Community Engagement &amp; Awareness</h2>
+  <p class="section-part-sub">Samagra Shiksha · Community Participation</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block gold">
+    <div class="policy-heading"><span class="policy-number gold">IE.7</span>Community Mobilisation for Inclusion</div>
+    <div class="policy-text">
+      <p>Inclusive education requires not just changes in schools but changes in communities. Samagra Shiksha supports community mobilisation activities to raise awareness about disability, reduce stigma, and promote the right of all children including CWSN to quality education.</p>
+      <p>School Management Committees (SMCs), Panchayati Raj Institutions, Mahila Samakhya groups, and other community organisations are engaged as partners in identifying and enrolling CWSN and in supporting their education.</p>
+    </div>
+  </div>
+
+  <div class="diagram-container">
+    <div class="diagram-title">Community Engagement Cycle for Inclusive Education</div>
+    <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
+      <circle cx="250" cy="150" r="120" fill="none" stroke="#e8d9b0" stroke-width="1.5" stroke-dasharray="6,4"/>
+      <circle cx="250" cy="150" r="45" fill="#f5edd6" stroke="#b8963e" stroke-width="2"/>
+      <text x="250" y="146" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="600" fill="#2c2010">Inclusive</text>
+      <text x="250" y="161" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="600" fill="#2c2010">Community</text>
+      <!-- 5 community nodes -->
+      <g transform="translate(250,30)"><circle r="26" fill="#e8e4f5" stroke="#8b7fc7" stroke-width="1.5"/><text y="-3" text-anchor="middle" font-size="8" fill="#4a4670" font-family="sans-serif">Awareness</text><text y="9" text-anchor="middle" font-size="8" fill="#4a4670" font-family="sans-serif">Campaigns</text></g>
+      <g transform="translate(370,110)"><circle r="26" fill="#e0f2ef" stroke="#4a9b8e" stroke-width="1.5"/><text y="-3" text-anchor="middle" font-size="8" fill="#4a4670" font-family="sans-serif">SMC/PRI</text><text y="9" text-anchor="middle" font-size="8" fill="#4a4670" font-family="sans-serif">Engagement</text></g>
+      <g transform="translate(330,250)"><circle r="26" fill="#f5edd6" stroke="#b8963e" stroke-width="1.5"/><text y="-3" text-anchor="middle" font-size="8" fill="#4a4670" font-family="sans-serif">Enrolment</text><text y="9" text-anchor="middle" font-size="8" fill="#4a4670" font-family="sans-serif">Drives</text></g>
+      <g transform="translate(170,250)"><circle r="26" fill="#fcedef" stroke="#c06070" stroke-width="1.5"/><text y="-3" text-anchor="middle" font-size="8" fill="#4a4670" font-family="sans-serif">Parent</text><text y="9" text-anchor="middle" font-size="8" fill="#4a4670" font-family="sans-serif">Support</text></g>
+      <g transform="translate(130,110)"><circle r="26" fill="#e8e4f5" stroke="#8b7fc7" stroke-width="1.5"/><text y="-3" text-anchor="middle" font-size="8" fill="#4a4670" font-family="sans-serif">Teacher</text><text y="9" text-anchor="middle" font-size="8" fill="#4a4670" font-family="sans-serif">Training</text></g>
+      <!-- arrows -->
+      <path d="M 262 56 A 100 100 0 0 1 344 124" fill="none" stroke="#b8963e" stroke-width="1.5" marker-end="url(#arr)"/>
+      <path d="M 356 136 A 100 100 0 0 1 316 224" fill="none" stroke="#b8963e" stroke-width="1.5" marker-end="url(#arr)"/>
+      <path d="M 304 250 A 100 100 0 0 1 196 250" fill="none" stroke="#b8963e" stroke-width="1.5" marker-end="url(#arr)"/>
+      <path d="M 184 224 A 100 100 0 0 1 144 136" fill="none" stroke="#b8963e" stroke-width="1.5" marker-end="url(#arr)"/>
+      <path d="M 156 96 A 100 100 0 0 1 238 56" fill="none" stroke="#b8963e" stroke-width="1.5" marker-end="url(#arr)"/>
+      <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6" fill="none" stroke="#b8963e" stroke-width="1"/></marker></defs>
+    </svg>
+  </div>
+</section>
+
+<!-- S22 -->
+<section class="content-section" id="s22" data-source="samagra">
+  <div class="section-source-banner banner-samagra">🏛️ Samagra Shiksha — IE Module, Section 8</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s22','Monitoring & Reporting')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~5 min read</span><span>Chapter 22 of 30</span></div>
+  <h2 class="section-part-heading">Monitoring &amp; Reporting</h2>
+  <p class="section-part-sub">Samagra Shiksha · Accountability Framework</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block gold">
+    <div class="policy-heading"><span class="policy-number gold">IE.8</span>Data, Monitoring and Accountability</div>
+    <div class="policy-text">
+      <p>Robust data collection and monitoring systems are essential for effective inclusive education. Samagra Shiksha uses the <strong>UDISE+ (Unified District Information System for Education Plus)</strong> data system to track enrolment, attendance, and learning outcomes for CWSN.</p>
+      <p>Annual reporting on the number of CWSN identified, enrolled, and supported is mandatory. States are required to submit annual work plans and progress reports specifying achievements and challenges in inclusive education.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION IV: NCERT -->
+<!-- ═══════════════════════════════════════ -->
+
+<section class="content-section" id="s23" data-source="ncert">
+  <div class="section-source-banner banner-ncert">📗 NCERT — Position Paper: Gender Issues in Education</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s23','Gender Issues in Education')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~8 min read</span><span>Chapter 23 of 30</span></div>
+  <h2 class="section-part-heading">Gender Issues in Education</h2>
+  <p class="section-part-sub">NCERT Position Paper · Gender &amp; Equality</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block rose">
+    <div class="policy-heading"><span class="policy-number rose">PP.G.1</span>Gender and Schooling</div>
+    <div class="policy-text">
+      <p>Gender inequalities in education are deep-rooted and multifaceted. They manifest in differential enrolment and dropout rates, in the gendered nature of the curriculum and teaching practices, in school physical environments that are often unsafe for girls, and in the overall social climate of schools that may not treat all students equally regardless of gender.</p>
+      <p>Education has a dual role with respect to gender: it both reflects existing gender inequalities in society and has the potential to transform them. A truly inclusive education system must consciously work to identify and address gender biases in every dimension of schooling.</p>
+    </div>
+  </div>
+
+  <div class="policy-block rose">
+    <div class="policy-heading"><span class="policy-number rose">PP.G.2</span>Gender and Curriculum</div>
+    <div class="policy-text">
+      <p>Textbooks and the curriculum play a powerful role in constructing gender identities and normalising gender inequalities. NCERT's analysis of school textbooks has shown that:</p>
+      <ul>
+        <li>Women are under-represented and when present, tend to be shown in stereotyped domestic roles</li>
+        <li>Contributions of women to history, science, arts, and public life are largely invisible</li>
+        <li>Language in textbooks tends to default to male gender markers</li>
+        <li>Occupational aspirations presented for boys and girls are often stereotyped</li>
+      </ul>
+      <p>NCERT is committed to developing gender-sensitive textbooks and curriculum that reflect the full diversity of human experience regardless of gender.</p>
+    </div>
+  </div>
+
+  <div class="policy-block rose">
+    <div class="policy-heading"><span class="policy-number rose">PP.G.3</span>Teacher Gender Sensitivity</div>
+    <div class="policy-text">
+      <p>Teachers are crucial agents in either reinforcing or challenging gender stereotypes in school. Research has shown that teachers often — unconsciously — have different expectations of boys and girls, interact with them differently, and assign them different roles and tasks.</p>
+      <p>Pre-service and in-service teacher education must include gender sensitisation that enables teachers to recognise and address their own gender biases, to create gender-equal classrooms, and to serve as role models of gender equality for their students.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S24 -->
+<section class="content-section" id="s24" data-source="ncert">
+  <div class="section-source-banner banner-ncert">📗 NCERT — Position Paper: Education for Peace</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s24','Peace Education')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~6 min read</span><span>Chapter 24 of 30</span></div>
+  <h2 class="section-part-heading">Peace Education</h2>
+  <p class="section-part-sub">NCERT Position Paper · Peace &amp; Harmony</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block rose">
+    <div class="policy-heading"><span class="policy-number rose">PP.P.1</span>Education for Peace</div>
+    <div class="policy-text">
+      <p>Education for peace is not merely an addition to the curriculum — it is a fundamental orientation of the entire educational enterprise. In a country as diverse as India, with its complex history of both unity and conflict, education for peace is critically important.</p>
+      <p>Education for peace encompasses: learning to live together in diversity; developing the knowledge, skills, and attitudes needed to prevent conflict and resolve it peacefully; cultivating empathy, respect for others, and non-violence; and developing a commitment to justice and human rights as the foundations of lasting peace.</p>
+    </div>
+  </div>
+
+  <div class="policy-block rose">
+    <div class="policy-heading"><span class="policy-number rose">PP.P.2</span>Peace and Social Cohesion</div>
+    <div class="policy-text">
+      <p>Schools must be <strong>microcosms of the society we want to build</strong> — communities in which children from different backgrounds, castes, religions, and regions live and learn together with mutual respect and understanding. The experience of positive, peaceful, and equitable social relations in school is itself an education for peace.</p>
+      <p>The curriculum should explicitly address issues of prejudice, discrimination, communalism, and violence, and develop in students the critical thinking skills to analyse and challenge these social problems.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S25 -->
+<section class="content-section" id="s25" data-source="ncert">
+  <div class="section-source-banner banner-ncert">📗 NCERT — Position Paper: Democratic Classroom</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s25','Democratic Classroom')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~6 min read</span><span>Chapter 25 of 30</span></div>
+  <h2 class="section-part-heading">The Democratic Classroom</h2>
+  <p class="section-part-sub">NCERT Position Paper · Democracy &amp; Participation</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block rose">
+    <div class="policy-heading"><span class="policy-number rose">PP.D.1</span>Democracy in Education</div>
+    <div class="policy-text">
+      <p>Education for democracy requires not just teaching about democracy but creating democratic educational experiences. Children learn democracy by practising it — by participating in decisions that affect their learning, by having their voices heard and respected, by experiencing a classroom community governed by democratic values.</p>
+      <p>The democratic classroom is characterised by: respect for every student as a person of equal worth and dignity; equitable participation in classroom discussion and decision-making; freedom of thought and expression; commitment to reason and evidence; and concern for the common good.</p>
+    </div>
+  </div>
+
+  <div class="policy-block rose">
+    <div class="policy-heading"><span class="policy-number rose">PP.D.2</span>Student Agency and Voice</div>
+    <div class="policy-text">
+      <p>NCF 2023 and NCERT position papers emphasise that students must be treated as active agents in their own education, not passive recipients of knowledge delivered by the teacher. This means giving students choices in what and how they learn, inviting their questions and perspectives, and responding to their interests and concerns.</p>
+      <p>Student voice mechanisms — student councils, classroom meetings, student feedback on curriculum and teaching — are valuable practices for creating more democratic schools.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S26 -->
+<section class="content-section" id="s26" data-source="ncert">
+  <div class="section-source-banner banner-ncert">📗 NCERT — Position Paper: Value Education</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s26','Value Education')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~5 min read</span><span>Chapter 26 of 30</span></div>
+  <h2 class="section-part-heading">Value Education</h2>
+  <p class="section-part-sub">NCERT Position Paper · Ethics &amp; Character</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block rose">
+    <div class="policy-heading"><span class="policy-number rose">PP.V.1</span>Education and Human Values</div>
+    <div class="policy-text">
+      <p>Value education aims to develop in students a set of personal, social, and civic values that will enable them to lead good and meaningful lives and contribute to a just and harmonious society. The values include: honesty, compassion, respect for others, fairness, responsibility, courage, and commitment to the common good.</p>
+      <p>These values must be modelled by teachers and embedded in the daily life of the school, not merely taught as isolated lessons. The overall ethos of the school — how teachers treat students, how students treat each other, how decisions are made — communicates values as powerfully as any explicit curriculum.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S27 -->
+<section class="content-section" id="s27" data-source="ncert">
+  <div class="section-source-banner banner-ncert">📗 NCERT — Position Paper: Environmental Concerns</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s27','Environmental Sensitivity')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~5 min read</span><span>Chapter 27 of 30</span></div>
+  <h2 class="section-part-heading">Environmental Sensitivity</h2>
+  <p class="section-part-sub">NCERT Position Paper · Ecology &amp; Education</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block rose">
+    <div class="policy-heading"><span class="policy-number rose">PP.E.1</span>Environment and Education</div>
+    <div class="policy-text">
+      <p>Education has a critical role to play in developing the environmental sensitivity and literacy needed to address the ecological crises facing the world. Children need to develop a deep understanding of and connection with the natural world, a sense of responsibility for its protection, and the knowledge and skills to act for its sustainability.</p>
+      <p>Environmental education must be integrated across the curriculum — not confined to a single subject — and must connect children's learning to their local environment, helping them understand the ecological contexts of their own lives.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S28 -->
+<section class="content-section" id="s28" data-source="ncert">
+  <div class="section-source-banner banner-ncert">📗 NCERT — Position Paper: Rights of Children</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s28','Rights of Children')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~6 min read</span><span>Chapter 28 of 30</span></div>
+  <h2 class="section-part-heading">Rights of Children</h2>
+  <p class="section-part-sub">NCERT Position Paper · Child Rights Framework</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block rose">
+    <div class="policy-heading"><span class="policy-number rose">PP.CR.1</span>Rights-Based Approach to Education</div>
+    <div class="policy-text">
+      <p>The UNCRC (United Nations Convention on the Rights of the Child) establishes that every child has the right to education — an education that develops their personality, talents, and mental and physical abilities to their fullest potential, and that prepares them for a responsible life in a free society.</p>
+      <p>The rights-based approach to education means treating children not as objects of charity or beneficiaries of services, but as <strong>rights-holders</strong> entitled to education as a matter of right. This requires that educational systems be accountable to children and their families.</p>
+    </div>
+  </div>
+
+  <div class="policy-block rose">
+    <div class="policy-heading"><span class="policy-number rose">PP.CR.2</span>Child Protection in Schools</div>
+    <div class="policy-text">
+      <p>Every child has the right to be safe and protected from harm. Schools have a special responsibility as places entrusted with the care of children. All schools must have clear <strong>child protection policies</strong> and procedures, and all school staff must be trained in child protection. Corporal punishment and all forms of physical and psychological violence against children are prohibited.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S29 -->
+<section class="content-section" id="s29" data-source="ncert">
+  <div class="section-source-banner banner-ncert">📗 NCERT — Position Paper: Social Justice</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s29','Social Justice in Education')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~6 min read</span><span>Chapter 29 of 30</span></div>
+  <h2 class="section-part-heading">Social Justice in Education</h2>
+  <p class="section-part-sub">NCERT Position Paper · Equity &amp; Justice</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block rose">
+    <div class="policy-heading"><span class="policy-number rose">PP.SJ.1</span>Education and Social Transformation</div>
+    <div class="policy-text">
+      <p>Education has a fundamental role to play in social transformation — in building a more just, equitable, and inclusive society. This requires that education systems actively work to challenge and dismantle the social inequalities and structures of discrimination that limit the life chances of children from marginalised groups.</p>
+      <p>Social justice in education means: equitable access to quality education for all; curriculum and pedagogy that affirms the identities of all students; schools that are safe and welcoming for all; and an educational system that prepares all students to participate fully in a democratic society and to work for justice.</p>
+    </div>
+  </div>
+
+  <div class="policy-block rose">
+    <div class="policy-heading"><span class="policy-number rose">PP.SJ.2</span>Anti-Discrimination Education</div>
+    <div class="policy-text">
+      <p>Caste-based discrimination in schools — particularly in rural areas — remains a significant challenge to inclusive education. NCERT position papers emphasise that schools must take active steps to address caste-based discrimination: sensitising teachers, developing anti-discrimination curriculum, creating a school culture that treats all children with equal dignity, and implementing strict no-discrimination policies.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S30 -->
+<section class="content-section" id="s30" data-source="ncert">
+  <div class="section-source-banner banner-ncert">📗 NCERT — Position Paper: Inclusive Pedagogy</div>
+  <button class="bookmark-btn" onclick="toggleBookmark('s30','Inclusive Pedagogy')">⭐ Bookmark</button>
+  <div class="reading-meta"><span>⏱ ~7 min read</span><span>Chapter 30 of 30</span></div>
+  <h2 class="section-part-heading">Inclusive Pedagogy</h2>
+  <p class="section-part-sub">NCERT Position Paper · Teaching for All</p>
+  <div class="gold-line"></div>
+
+  <div class="policy-block rose">
+    <div class="policy-heading"><span class="policy-number rose">PP.IP.1</span>What is Inclusive Pedagogy?</div>
+    <div class="policy-text">
+      <p><strong>Inclusive pedagogy</strong> refers to teaching approaches and practices that are responsive to the diversity of learners in the classroom and that actively work to ensure that all learners can participate fully and meaningfully in learning. Inclusive pedagogy is not about making accommodations for students with special needs on top of a standard approach — it is about designing teaching from the outset to be accessible and appropriate for all learners.</p>
+      <p>Inclusive pedagogy rests on the conviction that all learners can learn, that diversity enriches the learning environment for everyone, and that barriers to participation must be identified and removed.</p>
+    </div>
+  </div>
+
+  <div class="policy-block rose">
+    <div class="policy-heading"><span class="policy-number rose">PP.IP.2</span>Principles of Inclusive Pedagogy</div>
+    <div class="policy-text">
+      <p>The key principles of inclusive pedagogy include:</p>
+      <ul>
+        <li><strong>High expectations for all:</strong> All students are capable of significant learning. Low expectations are a barrier to inclusion.</li>
+        <li><strong>Responsiveness to diversity:</strong> Teaching is adapted to meet the needs of diverse learners, not just the assumed norm.</li>
+        <li><strong>Collaborative learning:</strong> Students learn from and with each other; diversity in groups is a learning resource.</li>
+        <li><strong>Positive relationships:</strong> Caring, respectful relationships between teachers and students and among students are the foundation of inclusive classrooms.</li>
+        <li><strong>Critical reflection:</strong> Teachers continuously reflect on and examine their own practices, assumptions, and biases.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <strong>The Core Vision:</strong> "Inclusive pedagogy rests on the conviction that all learners can learn, that diversity enriches the learning environment for everyone, and that barriers to participation must be identified and removed."
+  </div>
+</section>
+
+<!-- BOOKMARKS PAGE -->
+<section class="content-section" id="bookmarks">
+  <div class="section-source-banner" style="background:#7a7898;">⭐ My Bookmarks</div>
+  <h2 class="section-part-heading">Saved Chapters</h2>
+  <p class="section-part-sub">Your personal reading list</p>
+  <div class="gold-line"></div>
+  <div id="bookmark-list"></div>
+</section>
+
+</main>
+</div>
+
+<script>
+// ─── STATE ─────────────────────────────────
+let currentSection = null;
+let bookmarks = JSON.parse(localStorage.getItem('ie_bookmarks') || '{}');
+let currentFilter = 'all';
+
+// ─── SHOW SECTION ───────────────────────────
+function showSection(id) {
+  // Hide cover
+  document.getElementById('cover').style.display = 'none';
+  // Hide all sections
+  document.querySelectorAll('.content-section').forEach(s => s.classList.remove('visible'));
+  // Show target
+  const target = document.getElementById(id);
+  if (target) {
+    target.classList.add('visible');
+    target.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  // Update sidebar active
+  document.querySelectorAll('.sidebar-item').forEach(item => item.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(item => {
+    if (item.getAttribute('onclick') && item.getAttribute('onclick').includes(`'${id}'`)) {
+      item.classList.add('active');
+    }
+  });
+  currentSection = id;
+  // Update bookmarks page
+  if (id === 'bookmarks') renderBookmarks();
+  // Close mobile sidebar
+  if (window.innerWidth < 680) closeSidebar();
+}
+
+// ─── SIDEBAR TOGGLE ─────────────────────────
+function toggleSection(navId) {
+  const el = document.getElementById(navId);
+  el.classList.toggle('open');
+}
+
+document.getElementById('menu-toggle').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebar-overlay').classList.toggle('show');
+});
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('show');
+}
+
+// ─── PROGRESS BAR ───────────────────────────
+window.addEventListener('scroll', () => {
+  const d = document.documentElement;
+  const scrolled = d.scrollTop / (d.scrollHeight - d.clientHeight) * 100;
+  document.getElementById('progress-bar').style.width = scrolled + '%';
+});
+
+// ─── DARK MODE ──────────────────────────────
+const savedTheme = localStorage.getItem('ie_theme');
+if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+
+function toggleDark() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('dark-btn').textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('ie_theme', isDark ? 'light' : 'dark');
+}
+
+if (savedTheme === 'dark') document.getElementById('dark-btn').textContent = '☀️';
+
+// ─── BOOKMARKS ──────────────────────────────
+function toggleBookmark(sectionId, title) {
+  const btn = document.querySelector(`#${sectionId} .bookmark-btn`);
+  if (bookmarks[sectionId]) {
+    delete bookmarks[sectionId];
+    if (btn) { btn.classList.remove('bookmarked'); btn.textContent = '⭐ Bookmark'; }
+  } else {
+    bookmarks[sectionId] = title;
+    if (btn) { btn.classList.add('bookmarked'); btn.textContent = '⭐ Saved'; }
+  }
+  localStorage.setItem('ie_bookmarks', JSON.stringify(bookmarks));
+}
+
+function renderBookmarks() {
+  const list = document.getElementById('bookmark-list');
+  const keys = Object.keys(bookmarks);
+  if (keys.length === 0) {
+    list.innerHTML = '<p style="color:var(--text-light);font-size:0.9rem;">No bookmarks yet. Click ⭐ Bookmark on any chapter to save it here.</p>';
+    return;
+  }
+  list.innerHTML = keys.map(id => `
+    <div class="policy-block" style="cursor:pointer" onclick="showSection('${id}')">
+      <div class="policy-heading" style="font-size:1rem;">${bookmarks[id]}</div>
+      <div style="font-size:0.78rem;color:var(--text-light);">Chapter ${id.replace('s','')} · Click to open</div>
+    </div>
+  `).join('');
+}
+
+// Restore bookmark states on load
+Object.keys(bookmarks).forEach(sectionId => {
+  const btn = document.querySelector(`#${sectionId} .bookmark-btn`);
+  if (btn) { btn.classList.add('bookmarked'); btn.textContent = '⭐ Saved'; }
+});
+
+// ─── SEARCH ─────────────────────────────────
+function handleSearch(query) {
+  if (!query.trim()) {
+    // Clear highlights, show cover
+    document.querySelectorAll('.search-highlight').forEach(el => {
+      const parent = el.parentNode;
+      parent.replaceChild(document.createTextNode(el.textContent), el);
+      parent.normalize();
+    });
+    if (!currentSection) {
+      document.getElementById('cover').style.display = 'flex';
+      document.querySelectorAll('.content-section').forEach(s => s.classList.remove('visible'));
+    }
+    return;
+  }
+  // Simple search: show first matching section
+  const q = query.toLowerCase();
+  let found = false;
+  document.querySelectorAll('.content-section').forEach(section => {
+    if (!found && section.id !== 'bookmarks') {
+      const text = section.textContent.toLowerCase();
+      if (text.includes(q)) {
+        showSection(section.id);
+        found = true;
+      }
+    }
+  });
+}
+
+// ─── PWA SERVICE WORKER (local only) ────────
+if ('serviceWorker' in navigator && location.protocol !== 'https:' || 
+    ('serviceWorker' in navigator && !location.hostname.includes('claudeusercontent'))) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js')
+      .catch(() => {/* silent – only works when hosted locally */});
+  });
+}
+
+// ─── FILTER BY SOURCE ───────────────────────
+function filterSource(source, btn) {
+  currentFilter = source;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (source === 'all') {
+    // Show cover
+    document.getElementById('cover').style.display = 'flex';
+    document.querySelectorAll('.content-section').forEach(s => s.classList.remove('visible'));
+    currentSection = null;
+    return;
+  }
+  // Show first section of that source
+  const firstMatch = document.querySelector(`.content-section[data-source="${source}"]`);
+  if (firstMatch) showSection(firstMatch.id);
+}
+</script>
+</body>
+</html>

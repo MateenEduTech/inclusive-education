@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a3a5c">
+<meta name="description" content="AI-powered Inclusive Education Toolkit for CWSN – NEP 2020 & NCF 2023 Aligned">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IncluLearn">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>IncluLearn – Inclusive Education Toolkit</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+   ============================================================ */
+:root {
+  --navy:    #0f2744;
+  --blue:    #1a4a8a;
+  --sky:     #2e7dd1;
+  --accent:  #f4a32a;
+  --green:   #27ae60;
+  --light:   #f0f6ff;
+  --white:   #ffffff;
+  --text:    #1a2c42;
+  --muted:   #6b7c93;
+  --card:    #ffffff;
+  --border:  #d6e4f7;
+  --shadow:  0 4px 24px rgba(15,39,68,0.10);
+  --radius:  18px;
+  --font-head: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+/* Dark mode */
+body.dark-mode {
+  --navy:    #0a1929;
+  --blue:    #1565c0;
+  --light:   #0d2137;
+  --white:   #0d2137;
+  --text:    #e8f0fe;
+  --muted:   #90aac8;
+  --card:    #112233;
+  --border:  #1e3a5f;
+  --shadow:  0 4px 24px rgba(0,0,0,0.4);
+}
+
+/* Dyslexia font mode */
+body.dyslexia-mode {
+  --font-body: 'OpenDyslexic', 'Arial', sans-serif;
+  letter-spacing: 0.05em;
+  word-spacing: 0.2em;
+  line-height: 2;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--light);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--light); }
+::-webkit-scrollbar-thumb { background: var(--sky); border-radius: 3px; }
+
+/* ============================================================
+   UTILITY
+   ============================================================ */
+.hidden { display: none !important; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+
+/* ============================================================
+   TOP NAVIGATION BAR
+   ============================================================ */
+#top-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  height: 58px;
+  gap: 10px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+
+#top-bar .app-logo {
+  font-family: var(--font-head);
+  font-size: 1.3rem;
+  color: var(--white);
+  flex: 1;
+  letter-spacing: -0.5px;
+}
+#top-bar .app-logo span { color: var(--accent); }
+
+.top-btn {
+  background: rgba(255,255,255,0.12);
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  padding: 7px 11px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.top-btn:hover { background: rgba(255,255,255,0.22); }
+
+/* ============================================================
+   ACCESSIBILITY FLOATING BAR
+   ============================================================ */
+#a11y-bar {
+  position: fixed;
+  bottom: 72px; right: 12px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.a11y-btn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--navy);
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s, background 0.2s;
+}
+.a11y-btn:hover { transform: scale(1.1); background: var(--sky); }
+.a11y-btn.active { background: var(--accent); }
+
+/* ============================================================
+   BOTTOM NAV
+   ============================================================ */
+#bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  display: flex;
+  height: 64px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.65rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  cursor: pointer;
+  padding: 8px 4px;
+  transition: color 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nav-item .nav-icon { font-size: 1.3rem; }
+.nav-item.active { color: var(--sky); }
+.nav-item.active .nav-icon { transform: translateY(-2px); }
+
+/* ============================================================
+   PAGES
+   ============================================================ */
+.page {
+  display: none;
+  padding: 70px 0 80px;
+  min-height: 100vh;
+  animation: fadeIn 0.3s ease;
+}
+.page.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity:0; transform: translateY(8px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* ============================================================
+   LANDING / HOME PAGE
+   ============================================================ */
+#page-home .hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, var(--sky) 100%);
+  padding: 36px 24px 44px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative circles */
+#page-home .hero::before,
+#page-home .hero::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.08;
+  background: #fff;
+}
+#page-home .hero::before { width: 260px; height: 260px; top: -80px; left: -60px; }
+#page-home .hero::after  { width: 200px; height: 200px; bottom: -60px; right: -40px; }
+
+.author-card {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.author-photo {
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.author-photo-svg {
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  background: linear-gradient(135deg, #2e7dd1, #0f2744);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.author-name {
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  color: #fff;
+  font-weight: 700;
+}
+
+.author-title {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.75);
+  margin-top: -6px;
+}
+
+.hero-title {
+  font-family: var(--font-head);
+  font-size: 1.9rem;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.hero-title span { color: var(--accent); }
+
+.hero-sub {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.6;
+  max-width: 360px;
+  margin: 0 auto 18px;
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.badge {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 50px;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+/* Module Cards on Home */
+.section-title {
+  font-family: var(--font-head);
+  font-size: 1.3rem;
+  color: var(--navy);
+  padding: 22px 20px 10px;
+}
+body.dark-mode .section-title { color: var(--accent); }
+
+.module-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 0 16px;
+}
+
+.module-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-align: center;
+}
+.module-card:hover, .module-card:active { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(15,39,68,0.15); }
+
+.module-icon {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.module-name {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.module-desc {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* Policy strip */
+.policy-strip {
+  margin: 20px 16px 0;
+  background: linear-gradient(90deg, var(--navy), var(--blue));
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  color: #fff;
+}
+.policy-strip h3 { font-family: var(--font-head); font-size: 1rem; margin-bottom: 8px; }
+.policy-strip p  { font-size: 0.78rem; opacity: 0.85; line-height: 1.6; }
+
+/* Progress summary */
+.progress-strip {
+  margin: 16px 16px 0;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.progress-strip h3 { font-size: 0.85rem; font-weight: 600; margin-bottom: 10px; color: var(--text); }
+
+.prog-bar-wrap { margin-bottom: 8px; }
+.prog-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-bottom: 3px; }
+.prog-bar { height: 7px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--sky), var(--accent)); transition: width 0.5s ease; }
+
+/* ============================================================
+   MODULE PAGES (shared styles)
+   ============================================================ */
+.mod-header {
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  padding: 28px 20px 24px;
+  color: #fff;
+}
+.mod-header-row {
+  display: flex; align-items: center; gap: 14px;
+}
+.mod-header-icon { font-size: 2.6rem; }
+.mod-header h1 { font-family: var(--font-head); font-size: 1.4rem; }
+.mod-header p  { font-size: 0.8rem; opacity: 0.8; margin-top: 3px; }
+
+.mod-body { padding: 16px; }
+
+/* Cards inside modules */
+.info-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.info-card h3 { font-weight: 600; font-size: 0.95rem; margin-bottom: 8px; color: var(--navy); }
+body.dark-mode .info-card h3 { color: var(--accent); }
+.info-card p  { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  background: linear-gradient(135deg, var(--sky), var(--blue));
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 22px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 14px rgba(46,125,209,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(46,125,209,0.4); }
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent), #e67e22);
+  box-shadow: 0 4px 14px rgba(244,163,42,0.3);
+}
+
+.btn-green {
+  background: linear-gradient(135deg, var(--green), #1e8449);
+  box-shadow: 0 4px 14px rgba(39,174,96,0.3);
+}
+
+/* Chip / tag row */
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip {
+  background: var(--light);
+  color: var(--blue);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+}
+body.dark-mode .chip { background: #1e3a5f; color: var(--accent); }
+
+/* ============================================================
+   MODULE 1 – DYSLEXIA READING MODE
+   ============================================================ */
+#dyslexia-text-area {
+  width: 100%;
+  min-height: 140px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--card);
+  resize: vertical;
+  outline: none;
+  line-height: 1.8;
+  transition: border-color 0.2s;
+}
+#dyslexia-text-area:focus { border-color: var(--sky); }
+
+.font-controls {
+  display: flex; align-items: center; gap: 12px; margin: 10px 0;
+}
+.font-controls label { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+.font-controls input[type=range] { flex: 1; accent-color: var(--sky); }
+.font-controls span  { font-size: 0.8rem; font-weight: 600; color: var(--blue); min-width: 32px; }
+
+.dyslexia-display {
+  background: #fffde7;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 1rem;
+  line-height: 2;
+  letter-spacing: 0.07em;
+  word-spacing: 0.2em;
+  color: #2c2c2c;
+  border: 1.5px solid #f4e090;
+  min-height: 80px;
+  white-space: pre-wrap;
+  margin-top: 10px;
+}
+
+body.dark-mode .dyslexia-display {
+  background: #1a1a00;
+  border-color: #5a4f00;
+  color: #fffde7;
+}
+
+/* Reading guide overlay */
+.reading-line {
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  opacity: 0.6;
+  margin: 6px 0;
+}
+
+/* ============================================================
+   MODULE 2 – AUDIO INSTRUCTIONS
+   ============================================================ */
+.audio-instruction-list { list-style: none; }
+.audio-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  box-shadow: var(--shadow);
+}
+
+.audio-number {
+  min-width: 34px; height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sky), var(--blue));
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.audio-content { flex: 1; }
+.audio-content h4 { font-size: 0.88rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.audio-content p  { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+.play-btn {
+  background: var(--green);
+  border: none;
+  border-radius: 50%;
+  width: 38px; height: 38px;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s, transform 0.2s;
+  margin-top: 2px;
+}
+.play-btn:hover { background: #1e8449; transform: scale(1.1); }
+.play-btn.speaking { background: var(--accent); animation: pulse 1s infinite; }
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50%      { transform: scale(1.12); }
+}
+
+/* Custom TTS input */
+#tts-input {
+  width: 100%;
+  min-height: 100px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--card);
+  resize: vertical;
+  outline: none;
+}
+#tts-input:focus { border-color: var(--sky); }
+
+.speed-control {
+  display: flex; align-items: center; gap: 10px; margin: 8px 0;
+}
+.speed-control label { font-size: 0.8rem; color: var(--muted); }
+.speed-control input  { flex: 1; accent-color: var(--sky); }
+.speed-control span   { font-size: 0.8rem; font-weight: 600; color: var(--blue); }
+
+/* ============================================================
+   MODULE 3 – VISUAL SCHEDULES
+   ============================================================ */
+.schedule-list { list-style: none; }
+
+.schedule-item {
+  background: var(--card);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.schedule-item.done {
+  border-color: var(--green);
+  background: #eafaf1;
+  opacity: 0.75;
+}
+body.dark-mode .schedule-item.done { background: #0a2e1a; }
+
+.schedule-item:hover { transform: translateX(4px); }
+
+.sched-icon {
+  font-size: 1.8rem;
+  min-width: 42px;
+  text-align: center;
+}
+
+.sched-info { flex: 1; }
+.sched-info h4 { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+.sched-info p  { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+.sched-time {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--sky);
+  text-align: right;
+}
+.schedule-item.done .sched-time { color: var(--green); }
+
+.sched-check {
+  font-size: 1.3rem;
+  transition: transform 0.2s;
+}
+.schedule-item.done .sched-check { transform: scale(1.2); }
+
+.add-schedule-form {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+.add-schedule-form h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: 12px; color: var(--text); }
+
+.form-row { margin-bottom: 10px; }
+.form-row label { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; display: block; }
+.form-row input, .form-row select {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--text);
+  background: var(--light);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-row input:focus, .form-row select:focus { border-color: var(--sky); }
+body.dark-mode .form-row input, body.dark-mode .form-row select {
+  background: #0d2137; color: var(--text); border-color: var(--border);
+}
+
+/* Progress bar for schedule */
+.sched-progress {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sched-progress .stat { text-align: center; }
+.sched-progress .stat span { display: block; font-size: 1.4rem; font-weight: 700; color: var(--sky); }
+.sched-progress .stat small { font-size: 0.7rem; color: var(--muted); }
+.sched-progress .bar-wrap { flex: 1; }
+.sched-progress .bar-wrap .prog-bar { height: 10px; }
+
+/* ============================================================
+   MODULE 4 – SIMPLIFIED LEARNING
+   ============================================================ */
+.subject-tabs {
+  display: flex; gap: 8px; padding: 0 16px 14px; overflow-x: auto;
+  scrollbar-width: none;
+}
+.subject-tabs::-webkit-scrollbar { display: none; }
+
+.subject-tab {
+  flex-shrink: 0;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  padding: 8px 16px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.subject-tab.active {
+  background: var(--sky);
+  border-color: var(--sky);
+  color: #fff;
+}
+
+.lesson-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+
+.lesson-card .lesson-topic {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+}
+.lesson-card .lesson-icon { font-size: 1.8rem; }
+.lesson-card h3 { font-family: var(--font-head); font-size: 1rem; color: var(--navy); }
+body.dark-mode .lesson-card h3 { color: var(--accent); }
+.lesson-card .lesson-level {
+  font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  background: var(--light); color: var(--blue); padding: 3px 9px; border-radius: 50px;
+  border: 1px solid var(--border); margin-left: auto;
+}
+
+.lesson-card .lesson-body { font-size: 0.85rem; color: var(--text); line-height: 1.75; margin-bottom: 12px; }
+
+.lesson-card .visual-box {
+  background: var(--light);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 2.5rem;
+  letter-spacing: 4px;
+}
+
+.quiz-section { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 4px; }
+.quiz-section h4 { font-size: 0.82rem; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--light);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--text);
+  cursor: pointer;
+  margin-bottom: 7px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.quiz-option:hover     { border-color: var(--sky); background: #e8f2ff; }
+.quiz-option.correct   { border-color: var(--green); background: #eafaf1; color: #1e8449; font-weight: 600; }
+.quiz-option.wrong     { border-color: #e74c3c; background: #fdecea; color: #c0392b; }
+body.dark-mode .quiz-option { background: #0d2137; }
+body.dark-mode .quiz-option.correct { background: #0a2e1a; }
+body.dark-mode .quiz-option.wrong   { background: #2e0a0a; }
+
+.quiz-feedback {
+  font-size: 0.8rem; font-weight: 600; padding: 8px 12px; border-radius: 8px; margin-top: 6px;
+}
+.quiz-feedback.ok  { background: #eafaf1; color: #1e8449; }
+.quiz-feedback.bad { background: #fdecea; color: #c0392b; }
+
+/* ============================================================
+   PROGRESS PAGE
+   ============================================================ */
+.stats-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; padding: 0 16px;
+}
+
+.stat-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px 14px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.stat-card .stat-num {
+  font-family: var(--font-head);
+  font-size: 2.2rem;
+  color: var(--sky);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-card .stat-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Badge wall */
+.badge-wall {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  padding: 16px 16px 0;
+}
+
+.achieve-badge {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  min-width: 80px; text-align: center;
+  box-shadow: var(--shadow);
+}
+.achieve-badge .badge-icon { font-size: 1.8rem; }
+.achieve-badge .badge-name { font-size: 0.68rem; font-weight: 600; color: var(--muted); }
+.achieve-badge.earned { border-color: var(--accent); }
+.achieve-badge.earned .badge-name { color: var(--accent); }
+.achieve-badge.locked { opacity: 0.4; }
+
+/* Notes page */
+.notes-toolbar {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+}
+.note-tool-btn {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text);
+  transition: background 0.2s;
+}
+.note-tool-btn:hover { background: var(--sky); color: #fff; border-color: var(--sky); }
+
+#notes-area {
+  width: 100%;
+  min-height: 200px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--card);
+  resize: vertical;
+  outline: none;
+  line-height: 1.8;
+}
+#notes-area:focus { border-color: var(--sky); }
+
+.saved-notes-list { list-style: none; }
+.saved-note-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+}
+.saved-note-item .note-time { font-size: 0.7rem; color: var(--muted); margin-bottom: 5px; }
+.saved-note-item .note-text { font-size: 0.82rem; color: var(--text); line-height: 1.6; }
+.saved-note-item .note-del  {
+  float: right; background: none; border: none; color: #e74c3c;
+  font-size: 1rem; cursor: pointer; margin-top: -24px;
+}
+
+/* Toast notification */
+#toast {
+  position: fixed;
+  bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--navy);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ============================================================
+   ABOUT / CONCEPTUAL PAGE
+   ============================================================ */
+.about-hero {
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  padding: 28px 20px;
+  color: #fff;
+  text-align: center;
+}
+.about-hero h1 { font-family: var(--font-head); font-size: 1.4rem; margin-bottom: 8px; }
+.about-hero p  { font-size: 0.82rem; opacity: 0.8; line-height: 1.6; }
+
+.theory-card {
+  background: var(--card);
+  border-left: 4px solid var(--sky);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.theory-card h4 { font-weight: 700; color: var(--navy); font-size: 0.9rem; margin-bottom: 6px; }
+body.dark-mode .theory-card h4 { color: var(--accent); }
+.theory-card p  { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
+
+/* ============================================================
+   RESPONSIVE TWEAKS
+   ============================================================ */
+@media (max-width: 360px) {
+  .hero-title { font-size: 1.55rem; }
+  .module-grid { grid-template-columns: 1fr; }
+}
+@media (min-width: 600px) {
+  .mod-body, #page-home .module-grid, .stats-grid { max-width: 600px; margin: 0 auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     TOP BAR
+     ============================================================ -->
+<header id="top-bar" role="banner">
+  <div class="app-logo">Inclu<span>Learn</span></div>
+  <button class="top-btn" onclick="toggleDark()" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+  <button class="top-btn" onclick="toggleHighContrast()" title="High contrast" aria-label="High contrast">🔆</button>
+</header>
+
+<!-- ============================================================
+     ACCESSIBILITY FLOATING BAR
+     ============================================================ -->
+<div id="a11y-bar" aria-label="Accessibility controls">
+  <button class="a11y-btn" id="btn-dyslexia-toggle" onclick="toggleDyslexiaMode()" title="Dyslexia font" aria-label="Toggle dyslexia font">Aa</button>
+  <button class="a11y-btn" id="btn-font-plus"  onclick="changeFontSize(1)"  title="Increase text" aria-label="Increase font size">A+</button>
+  <button class="a11y-btn" id="btn-font-minus" onclick="changeFontSize(-1)" title="Decrease text" aria-label="Decrease font size">A-</button>
+</div>
+
+<!-- ============================================================
+     TOAST
+     ============================================================ -->
+<div id="toast" role="alert" aria-live="polite"></div>
+
+<!-- ============================================================
+     PAGE: HOME / LANDING
+     ============================================================ -->
+<main>
+<section id="page-home" class="page active" role="main" aria-label="Home">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="author-card">
+      <img src="author.jpg" alt="Mateen Yousuf – Teacher, School Education Department J&K"
+           class="author-photo" id="author-img"
+           onerror="this.style.display='none'; document.getElementById('author-fallback').style.display='flex';">
+      <div class="author-photo-svg" id="author-fallback" style="display:none;">👨‍🏫</div>
+      <div class="author-name">Mateen Yousuf</div>
+      <div class="author-title">Teacher – School Education Department, J&amp;K</div>
+    </div>
+
+    <h1 class="hero-title">Inclusive Education<br><span>Toolkit</span></h1>
+    <p class="hero-sub">An AI-powered digital support system for Children With Special Needs, aligned with NEP 2020 and NCF 2023.</p>
+
+    <div class="hero-badges">
+      <span class="badge">🇮🇳 NEP 2020</span>
+      <span class="badge">📘 NCF 2023</span>
+      <span class="badge">⚖️ PARAKH</span>
+      <span class="badge">🏫 NCERT</span>
+      <span class="badge">♿ UDL</span>
+    </div>
+  </div>
+
+  <!-- Progress summary -->
+  <div class="progress-strip" style="margin-top:16px;">
+    <h3>📊 Your Learning Progress</h3>
+    <div class="prog-bar-wrap">
+      <div class="prog-label"><span>Reading Module</span><span id="prog-reading-pct">0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="prog-reading" style="width:0%"></div></div>
+    </div>
+    <div class="prog-bar-wrap">
+      <div class="prog-label"><span>Audio Lessons</span><span id="prog-audio-pct">0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="prog-audio" style="width:0%"></div></div>
+    </div>
+    <div class="prog-bar-wrap">
+      <div class="prog-label"><span>Daily Schedule</span><span id="prog-sched-pct">0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="prog-sched" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <!-- Modules -->
+  <h2 class="section-title">Learning Modules</h2>
+  <div class="module-grid">
+    <div class="module-card" onclick="navTo('page-dyslexia')" tabindex="0" role="button" aria-label="Open Dyslexia Reading Mode">
+      <span class="module-icon">📖</span>
+      <div class="module-name">Dyslexia Reading Mode</div>
+      <div class="module-desc">Friendly fonts & text-to-speech</div>
+    </div>
+    <div class="module-card" onclick="navTo('page-audio')" tabindex="0" role="button" aria-label="Open Audio Instructions">
+      <span class="module-icon">🔊</span>
+      <div class="module-name">Audio Instructions</div>
+      <div class="module-desc">Listen & learn step-by-step</div>
+    </div>
+    <div class="module-card" onclick="navTo('page-schedule')" tabindex="0" role="button" aria-label="Open Visual Schedules">
+      <span class="module-icon">🗓️</span>
+      <div class="module-name">Visual Schedules</div>
+      <div class="module-desc">Daily routine planner</div>
+    </div>
+    <div class="module-card" onclick="navTo('page-learn')" tabindex="0" role="button" aria-label="Open Simplified Learning">
+      <span class="module-icon">🧩</span>
+      <div class="module-name">Simplified Learning</div>
+      <div class="module-desc">Adapted lessons & quizzes</div>
+    </div>
+    <div class="module-card" onclick="navTo('page-notes')" tabindex="0" role="button" aria-label="Open My Notes">
+      <span class="module-icon">📝</span>
+      <div class="module-name">My Notes</div>
+      <div class="module-desc">Save ideas & bookmarks</div>
+    </div>
+    <div class="module-card" onclick="navTo('page-progress')" tabindex="0" role="button" aria-label="Open Progress & Badges">
+      <span class="module-icon">🏆</span>
+      <div class="module-name">Progress & Badges</div>
+      <div class="module-desc">Track achievements</div>
+    </div>
+  </div>
+
+  <!-- Policy strip -->
+  <div class="policy-strip">
+    <h3>🇮🇳 Rooted in National Policy</h3>
+    <p>This toolkit is fully aligned with <strong>NEP 2020</strong> and <strong>NCF 2023</strong>, ensuring equitable, inclusive, and barrier-free education for every learner — regardless of physical, cognitive, or learning differences. Built on Universal Design for Learning (UDL), Multisensory Learning Theory, and PARAKH assessment philosophy.</p>
+  </div>
+
+  <!-- About / Conceptual button -->
+  <div style="padding: 14px 16px 0;">
+    <button class="btn-primary" onclick="navTo('page-about')" style="margin:0;">
+      📚 Conceptual Background & App Manual
+    </button>
+  </div>
+
+  <div style="height:8px;"></div>
+</section>
+
+<!-- ============================================================
+     PAGE: DYSLEXIA READING MODE
+     ============================================================ -->
+<section id="page-dyslexia" class="page" aria-label="Dyslexia Reading Mode">
+  <div class="mod-header">
+    <div class="mod-header-row">
+      <span class="mod-header-icon">📖</span>
+      <div>
+        <h1>Dyslexia Reading Mode</h1>
+        <p>NEP 2020 – Inclusive &amp; Barrier-Free Learning</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mod-body">
+    <!-- Info card -->
+    <div class="info-card">
+      <h3>How to Use</h3>
+      <p>Type or paste any text below. The reader will display it in a dyslexia-friendly format with increased spacing, a calming background, and an optional reading guide. Use the size slider to find your comfort level, then tap <strong>Read Aloud</strong> to hear the text spoken.</p>
+      <div class="chip-row">
+        <span class="chip">🔡 Friendly Font</span>
+        <span class="chip">📏 Letter Spacing</span>
+        <span class="chip">🟡 Warm Background</span>
+        <span class="chip">🔊 Text-to-Speech</span>
+        <span class="chip">✏️ Syllable Guide</span>
+      </div>
+    </div>
+
+    <!-- Text input -->
+    <textarea id="dyslexia-text-area"
+      placeholder="Type or paste your lesson text here…"
+      aria-label="Enter text for dyslexia-friendly reading"
+      oninput="updateDyslexiaDisplay()">The sun is the star at the centre of our solar system. It provides light and warmth to all the planets. Without the sun, life on Earth would not exist.</textarea>
+
+    <!-- Font size control -->
+    <div class="font-controls">
+      <label for="dyslexia-size">Text Size</label>
+      <input type="range" id="dyslexia-size" min="12" max="28" value="16" oninput="updateDyslexiaSize(this.value)" aria-label="Text size slider">
+      <span id="dyslexia-size-val">16px</span>
+    </div>
+
+    <!-- Speed control -->
+    <div class="speed-control">
+      <label for="dyslexia-speed">Speech Rate</label>
+      <input type="range" id="dyslexia-speed" min="0.5" max="1.5" step="0.1" value="0.8" oninput="document.getElementById('dyslexia-speed-val').textContent=this.value+'×'" aria-label="Speech rate slider">
+      <span id="dyslexia-speed-val">0.8×</span>
+    </div>
+
+    <!-- Display area -->
+    <div class="dyslexia-display" id="dyslexia-display" aria-live="polite">
+      The sun is the star at the centre of our solar system. It provides light and warmth to all the planets. Without the sun, life on Earth would not exist.
+    </div>
+
+    <!-- Reading guide lines -->
+    <div class="reading-line"></div>
+    <div class="reading-line" style="opacity:0.3; height:2px;"></div>
+
+    <!-- Buttons -->
+    <button class="btn-primary" onclick="readDyslexiaText()" id="dyslexia-read-btn" aria-label="Read text aloud">
+      🔊 Read Aloud
+    </button>
+    <button class="btn-primary btn-accent" onclick="stopSpeech()" style="margin-top:8px;" aria-label="Stop reading">
+      ⏹️ Stop
+    </button>
+
+    <!-- Alignment with NEP -->
+    <div class="info-card" style="margin-top:14px; border-left: 4px solid var(--sky);">
+      <h3>🇮🇳 NCF 2023 – UDL Alignment</h3>
+      <p>This module provides <em>multiple means of representation</em> as recommended by Universal Design for Learning guidelines embedded in NCF 2023. Dyslexia-friendly formatting reduces cognitive barriers and supports self-paced reading for all learners.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE: AUDIO INSTRUCTIONS
+     ============================================================ -->
+<section id="page-audio" class="page" aria-label="Audio Instructions">
+  <div class="mod-header">
+    <div class="mod-header-row">
+      <span class="mod-header-icon">🔊</span>
+      <div>
+        <h1>Audio Instructions</h1>
+        <p>NEP 2020 – Multisensory Learning for CWSN</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mod-body">
+    <div class="info-card">
+      <h3>How to Use</h3>
+      <p>Tap the green play button ▶ next to any instruction to hear it read aloud. Each step is clearly guided to help learners who struggle with written text. You can also type your own text in the custom box below.</p>
+    </div>
+
+    <!-- Pre-loaded instructions -->
+    <h3 style="font-size:0.9rem; font-weight:600; color:var(--text); margin-bottom:10px;">📋 Sample Classroom Instructions</h3>
+    <ul class="audio-instruction-list" id="audio-list">
+      <!-- Populated by JS -->
+    </ul>
+
+    <!-- Custom TTS -->
+    <div class="info-card" style="margin-top:4px;">
+      <h3>✏️ Custom Text-to-Speech</h3>
+      <p style="margin-bottom:10px;">Type any instruction and tap <strong>Speak</strong>.</p>
+      <textarea id="tts-input" placeholder="Type your instruction here…" aria-label="Custom text to speak"></textarea>
+      <div class="speed-control" style="margin-top:8px;">
+        <label for="tts-speed">Rate</label>
+        <input type="range" id="tts-speed" min="0.5" max="1.5" step="0.1" value="0.9" oninput="document.getElementById('tts-speed-val').textContent=this.value+'×'" aria-label="Speech rate">
+        <span id="tts-speed-val">0.9×</span>
+      </div>
+      <button class="btn-primary btn-green" onclick="speakCustom()" id="custom-speak-btn" style="margin-top:6px;">
+        🔊 Speak
+      </button>
+    </div>
+
+    <div class="info-card" style="border-left: 4px solid var(--green); margin-top:8px;">
+      <h3>🎯 PARAKH Alignment</h3>
+      <p>Audio instructions support competency-based assessment by ensuring learners understand task requirements before attempting them — reducing evaluation barriers for students with reading difficulties, as envisioned in PARAKH guidelines.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE: VISUAL SCHEDULES
+     ============================================================ -->
+<section id="page-schedule" class="page" aria-label="Visual Schedules">
+  <div class="mod-header">
+    <div class="mod-header-row">
+      <span class="mod-header-icon">🗓️</span>
+      <div>
+        <h1>Visual Schedules</h1>
+        <p>NEP 2020 – Structured Learning Environments</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mod-body">
+
+    <!-- Schedule progress -->
+    <div class="sched-progress">
+      <div class="stat">
+        <span id="sched-done-count">0</span>
+        <small>Done</small>
+      </div>
+      <div class="stat">
+        <span id="sched-total-count">0</span>
+        <small>Total</small>
+      </div>
+      <div class="bar-wrap">
+        <div class="prog-label" style="justify-content:flex-end;">
+          <span id="sched-pct-label">0% Complete</span>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" id="sched-pct-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- Add new activity form -->
+    <div class="add-schedule-form">
+      <h3>➕ Add New Activity</h3>
+      <div class="form-row">
+        <label for="sched-name">Activity Name</label>
+        <input type="text" id="sched-name" placeholder="e.g. Morning Reading" aria-label="Activity name">
+      </div>
+      <div class="form-row">
+        <label for="sched-time">Time</label>
+        <input type="text" id="sched-time" placeholder="e.g. 9:00 AM" aria-label="Activity time">
+      </div>
+      <div class="form-row">
+        <label for="sched-icon">Icon</label>
+        <select id="sched-icon" aria-label="Choose an icon">
+          <option value="📚">📚 Reading</option>
+          <option value="🔢">🔢 Maths</option>
+          <option value="🔬">🔬 Science</option>
+          <option value="🎨">🎨 Art</option>
+          <option value="⚽">⚽ Sport</option>
+          <option value="🍎">🍎 Lunch</option>
+          <option value="😴">😴 Rest</option>
+          <option value="🖥️">🖥️ Computer</option>
+          <option value="🎵">🎵 Music</option>
+          <option value="✏️">✏️ Writing</option>
+        </select>
+      </div>
+      <button class="btn-primary" onclick="addScheduleItem()" aria-label="Add activity">➕ Add Activity</button>
+    </div>
+
+    <!-- Schedule list -->
+    <h3 style="font-size:0.9rem; font-weight:600; color:var(--text); margin-bottom:10px;">Today's Schedule</h3>
+    <ul class="schedule-list" id="schedule-list" aria-label="Today's schedule">
+      <!-- Populated by JS -->
+    </ul>
+    <button class="btn-primary btn-accent" onclick="clearSchedule()" aria-label="Reset schedule" style="margin-top:4px;">
+      🔄 Reset All
+    </button>
+
+    <div class="info-card" style="margin-top:14px; border-left: 4px solid var(--accent);">
+      <h3>🧠 Cognitive Load Theory</h3>
+      <p>Visual schedules reduce cognitive overload by breaking the school day into predictable, sequenced activities. NCF 2023 recommends structured, child-centred environments that reduce anxiety and help learners with attention challenges stay on track.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE: SIMPLIFIED LEARNING
+     ============================================================ -->
+<section id="page-learn" class="page" aria-label="Simplified Learning Modules">
+  <div class="mod-header">
+    <div class="mod-header-row">
+      <span class="mod-header-icon">🧩</span>
+      <div>
+        <h1>Simplified Learning</h1>
+        <p>NCF 2023 – Differentiated Instruction for All</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subject tabs -->
+  <div class="subject-tabs" role="tablist">
+    <button class="subject-tab active" onclick="switchSubject(this,'science')" role="tab" aria-selected="true">🔬 Science</button>
+    <button class="subject-tab" onclick="switchSubject(this,'maths')"   role="tab" aria-selected="false">🔢 Maths</button>
+    <button class="subject-tab" onclick="switchSubject(this,'english')" role="tab" aria-selected="false">📖 English</button>
+    <button class="subject-tab" onclick="switchSubject(this,'social')"  role="tab" aria-selected="false">🌍 Social</button>
+  </div>
+
+  <div class="mod-body" id="lesson-content">
+    <!-- Populated by JS -->
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE: NOTES
+     ============================================================ -->
+<section id="page-notes" class="page" aria-label="My Notes">
+  <div class="mod-header">
+    <div class="mod-header-row">
+      <span class="mod-header-icon">📝</span>
+      <div>
+        <h1>My Notes</h1>
+        <p>Save ideas, reminders, and bookmarks offline</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mod-body">
+    <div class="info-card" style="margin-bottom:10px;">
+      <h3>📌 How to Use</h3>
+      <p>Write any note below and tap <strong>Save Note</strong>. Your notes are stored offline on this device and never deleted unless you choose to remove them.</p>
+    </div>
+
+    <div class="notes-toolbar">
+      <button class="note-tool-btn" onclick="insertNoteTemplate('todo')">✅ To-Do</button>
+      <button class="note-tool-btn" onclick="insertNoteTemplate('question')">❓ Question</button>
+      <button class="note-tool-btn" onclick="insertNoteTemplate('idea')">💡 Idea</button>
+      <button class="note-tool-btn" onclick="insertNoteTemplate('reminder')">⏰ Reminder</button>
+    </div>
+
+    <textarea id="notes-area" placeholder="Write your note here…" aria-label="Notes text area"></textarea>
+
+    <button class="btn-primary" onclick="saveNote()" style="margin-top:8px;">💾 Save Note</button>
+
+    <h3 style="font-size:0.9rem; font-weight:600; margin:16px 0 10px; color:var(--text);">📂 Saved Notes</h3>
+    <ul class="saved-notes-list" id="saved-notes-list" aria-label="Saved notes"></ul>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE: PROGRESS & BADGES
+     ============================================================ -->
+<section id="page-progress" class="page" aria-label="Progress and Badges">
+  <div class="mod-header">
+    <div class="mod-header-row">
+      <span class="mod-header-icon">🏆</span>
+      <div>
+        <h1>Progress &amp; Badges</h1>
+        <p>NEP 2020 – Holistic &amp; Competency-Based Assessment</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mod-body">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-quiz">0</div>
+        <div class="stat-label">Quiz Answers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-notes">0</div>
+        <div class="stat-label">Notes Saved</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-sched">0</div>
+        <div class="stat-label">Tasks Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-audio">0</div>
+        <div class="stat-label">Audio Plays</div>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="padding-left:0;">🎖️ Achievement Badges</h2>
+    <div class="badge-wall" id="badge-wall">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="info-card" style="margin-top:16px; border-left: 4px solid var(--accent);">
+      <h3>🏅 NEP 2020 – Holistic Development</h3>
+      <p>NEP 2020 moves beyond marks to celebrate diverse achievements. This badge system recognises consistent effort, creativity, and perseverance — reflecting the PARAKH vision of holistic, competency-based learning records.</p>
+    </div>
+
+    <button class="btn-primary btn-accent" onclick="resetProgress()" style="margin-top:10px;">
+      🔄 Reset All Progress
+    </button>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE: ABOUT / CONCEPTUAL BACKGROUND
+     ============================================================ -->
+<section id="page-about" class="page" aria-label="Conceptual Background">
+  <div class="about-hero">
+    <img src="author.jpg" alt="Mateen Yousuf" class="author-photo" style="width:72px;height:72px;margin-bottom:10px;"
+         onerror="this.style.display='none'">
+    <h1>Conceptual Background</h1>
+    <p>Mateen Yousuf – Teacher, School Education Department, J&amp;K</p>
+  </div>
+
+  <div class="mod-body">
+
+    <div class="info-card">
+      <h3>🎯 Core Idea</h3>
+      <p>IncluLearn is an AI-powered Inclusive Education Toolkit designed to support <strong>Children With Special Needs (CWSN)</strong> in accessing school learning. Many learners face challenges such as dyslexia, slow processing, attention difficulties, and cognitive overload. Traditional materials are designed for average learners, creating unintentional barriers.</p>
+      <p style="margin-top:8px;">This toolkit provides <strong>assistive learning tools and adaptive content formats</strong> that make learning more accessible — functioning as a digital support system for inclusive classrooms across India.</p>
+    </div>
+
+    <div class="info-card" style="border-left: 4px solid var(--accent);">
+      <h3>🇮🇳 NEP 2020 Alignment</h3>
+      <p>The National Education Policy 2020 mandates <strong>equitable and inclusive education</strong>, assistive technologies for learners with disabilities, barrier-free access to learning, and flexible learning pathways. NEP clearly states that <em>every child must have access to quality education regardless of physical, cognitive, or learning differences</em>. IncluLearn directly supports this objective.</p>
+    </div>
+
+    <div class="info-card" style="border-left: 4px solid var(--sky);">
+      <h3>📘 NCF 2023 Alignment</h3>
+      <p>The National Curriculum Framework 2023 supports <strong>differentiated instruction, flexible learning pathways, inclusive classroom practices</strong>, and child-centred environments. NCF encourages educators to design learning environments that <em>adapt to diverse learners</em> rather than forcing learners to adapt to rigid teaching methods. Every module in this app reflects these values.</p>
+    </div>
+
+    <div class="info-card" style="border-left: 4px solid var(--green);">
+      <h3>⚖️ PARAKH Alignment</h3>
+      <p>PARAKH (Performance Assessment, Review, and Analysis of Knowledge for Holistic Development) emphasises <strong>fair and inclusive evaluation, competency-based learning assessment</strong>, and supportive feedback. The app supports alternative learning and evaluation approaches for diverse learners, moving beyond traditional marks-based systems.</p>
+    </div>
+
+    <div class="info-card" style="border-left: 4px solid #9b59b6;">
+      <h3>🏫 NCERT Guidelines</h3>
+      <p>NCERT's inclusive education guidelines emphasise <strong>Universal Design for Learning (UDL), assistive learning technologies</strong>, and accessible learning materials. IncluLearn integrates these principles into a fully offline digital platform accessible on any Android device.</p>
+    </div>
+
+    <h2 style="font-family:var(--font-head); font-size:1.2rem; margin: 18px 0 10px; color:var(--navy);">🧠 Educational Theories</h2>
+
+    <div class="theory-card">
+      <h4>1. Universal Design for Learning (UDL)</h4>
+      <p>UDL provides multiple means of representation, engagement, and expression. IncluLearn supports these through visual, audio, and simplified formats — ensuring no learner is excluded from accessing content.</p>
+    </div>
+
+    <div class="theory-card">
+      <h4>2. Multisensory Learning Theory</h4>
+      <p>Students with learning differences benefit from learning that combines visual information, audio explanations, and interactive activities. Using multiple sensory channels simultaneously strengthens understanding and retention.</p>
+    </div>
+
+    <div class="theory-card">
+      <h4>3. Cognitive Load Theory</h4>
+      <p>Complex instructions can overwhelm learners with processing difficulties. IncluLearn reduces cognitive load by simplifying content, presenting instructions step-by-step, and using visual supports — allowing working memory to focus on learning rather than decoding.</p>
+    </div>
+
+    <div class="theory-card">
+      <h4>4. Assistive Technology in Education</h4>
+      <p>Assistive technologies help learners overcome specific barriers. IncluLearn integrates text-to-speech, simplified reading interfaces, and visual scheduling tools — all available offline without internet dependency.</p>
+    </div>
+
+    <h2 style="font-family:var(--font-head); font-size:1.2rem; margin: 18px 0 10px; color:var(--navy);">📱 App Manual</h2>
+
+    <div class="info-card">
+      <h3>Module 1 – Dyslexia Reading Mode</h3>
+      <p><strong>Purpose:</strong> Support learners with reading challenges. <br><br>
+      <strong>How to use:</strong> Type or paste any text in the input area. Adjust the font size slider to your comfort. Choose a speech rate. Tap <em>Read Aloud</em> to hear the text spoken clearly. The display uses a warm yellow background, increased letter and word spacing, and a large dyslexia-friendly font. Tap <em>Stop</em> to end speech at any time.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>Module 2 – Audio Instructions</h3>
+      <p><strong>Purpose:</strong> Help students who struggle with reading written instructions. <br><br>
+      <strong>How to use:</strong> Tap the green ▶ button next to any listed classroom instruction to hear it spoken aloud. For custom text, type any instruction in the text box, set the speech rate, and tap <em>Speak</em>. The speaking button will pulse orange while speaking. Speech stops automatically when finished.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>Module 3 – Visual Schedules</h3>
+      <p><strong>Purpose:</strong> Provide clear visual structures for daily learning routines.<br><br>
+      <strong>How to use:</strong> Enter an activity name, time, and icon, then tap <em>Add Activity</em>. Tap any schedule item to mark it as completed (green tick). The progress bar updates automatically. Tap <em>Reset All</em> to start fresh. Schedules are saved offline and persist between sessions.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>Module 4 – Simplified Learning</h3>
+      <p><strong>Purpose:</strong> Provide adapted versions of academic content with quizzes.<br><br>
+      <strong>How to use:</strong> Choose a subject from the tabs (Science, Maths, English, Social). Read the simplified lesson. Study the visual aid (emojis/diagram). Then attempt the quiz — tap an option to check your answer. A coloured feedback message tells you if you're correct. Quiz scores are saved to your progress record.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>My Notes</h3>
+      <p><strong>Purpose:</strong> Offline note-taking and bookmarking.<br><br>
+      <strong>How to use:</strong> Use the template buttons (To-Do, Question, Idea, Reminder) to quickly start a structured note, or type freely. Tap <em>Save Note</em>. Saved notes appear below with timestamp. Tap 🗑️ to delete any note. Notes persist offline permanently.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>Progress &amp; Badges</h3>
+      <p><strong>Purpose:</strong> Motivate learners with holistic achievement tracking.<br><br>
+      <strong>How to use:</strong> This page updates automatically as you use the app. Stats show quiz answers, notes saved, tasks completed, and audio plays. Badges unlock as you reach milestones. These reflect NEP 2020's vision of holistic learner development beyond traditional marks.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>♿ Accessibility Controls</h3>
+      <p><strong>Dark Mode</strong> – Tap 🌙 in the top bar. Reduces eye strain in low-light environments.<br><br>
+      <strong>High Contrast</strong> – Tap 🔆 in the top bar. Maximises colour contrast for visual impairments.<br><br>
+      <strong>Dyslexia Font (Aa)</strong> – Tap the floating Aa button. Switches body font to a more readable style.<br><br>
+      <strong>Font Size (A+ / A-)</strong> – Tap floating A+ or A- to increase or decrease global text size in steps.</p>
+    </div>
+
+    <div class="info-card" style="border-left: 4px solid var(--navy);">
+      <h3>💡 Long-Term Impact</h3>
+      <p>If implemented widely, IncluLearn could reduce barriers to learning, support inclusive classrooms, empower children with diverse abilities, and promote equitable education — aligning with India's national goal of inclusive and equitable quality education for all learners under NEP 2020.</p>
+    </div>
+
+    <p style="text-align:center; font-size:0.78rem; color:var(--muted); margin-top:16px; padding-bottom:8px;">
+      <strong>IncluLearn</strong> – "Learning Designed for Every Mind." <br>
+      Developed by Mateen Yousuf · Teacher, SED J&amp;K
+    </p>
+  </div>
+</section>
+</main>
+
+<!-- ============================================================
+     BOTTOM NAVIGATION
+     ============================================================ -->
+<nav id="bottom-nav" role="navigation" aria-label="Main navigation">
+  <button class="nav-item active" onclick="navTo('page-home')" id="nav-home" aria-label="Home">
+    <span class="nav-icon">🏠</span>Home
+  </button>
+  <button class="nav-item" onclick="navTo('page-dyslexia')" id="nav-dyslexia" aria-label="Reading">
+    <span class="nav-icon">📖</span>Reading
+  </button>
+  <button class="nav-item" onclick="navTo('page-learn')" id="nav-learn" aria-label="Learn">
+    <span class="nav-icon">🧩</span>Learn
+  </button>
+  <button class="nav-item" onclick="navTo('page-schedule')" id="nav-schedule" aria-label="Schedule">
+    <span class="nav-icon">🗓️</span>Schedule
+  </button>
+  <button class="nav-item" onclick="navTo('page-progress')" id="nav-progress" aria-label="Progress">
+    <span class="nav-icon">🏆</span>Progress
+  </button>
+</nav>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ============================================================
+   STATE & STORAGE HELPERS
+   ============================================================ */
+const KEYS = {
+  schedule: 'inclulearn_schedule',
+  notes:    'inclulearn_notes',
+  progress: 'inclulearn_progress',
+  settings: 'inclulearn_settings',
+};
+
+function load(key)       { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } }
+function save(key, val)  { localStorage.setItem(key, JSON.stringify(val)); }
+
+/* Progress object */
+let progress = load(KEYS.progress) || {
+  quizAnswers: 0,
+  notesSaved:  0,
+  schedDone:   0,
+  audioPlays:  0,
+  readingPct:  0,
+  audioPct:    0,
+};
+function saveProgress() { save(KEYS.progress, progress); updateProgressUI(); }
+
+/* Settings */
+let settings = load(KEYS.settings) || {
+  darkMode:      false,
+  highContrast:  false,
+  dyslexiaFont:  false,
+  fontSize:      16,
+};
+function saveSettings() { save(KEYS.settings, settings); }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+const pageNavMap = {
+  'page-home':     'nav-home',
+  'page-dyslexia': 'nav-dyslexia',
+  'page-audio':    null,
+  'page-schedule': 'nav-schedule',
+  'page-learn':    'nav-learn',
+  'page-notes':    null,
+  'page-progress': 'nav-progress',
+  'page-about':    null,
+};
+
+function navTo(pageId) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // Show target
+  const target = document.getElementById(pageId);
+  if (target) { target.classList.add('active'); window.scrollTo(0,0); }
+  // Update nav active state
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navId = pageNavMap[pageId];
+  if (navId) document.getElementById(navId).classList.add('active');
+  // Refresh page-specific content
+  if (pageId === 'page-schedule') renderSchedule();
+  if (pageId === 'page-notes')    renderNotes();
+  if (pageId === 'page-progress') renderProgress();
+  if (pageId === 'page-learn')    renderLesson('science');
+  if (pageId === 'page-home')     updateHomeProgress();
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* ============================================================
+   ACCESSIBILITY CONTROLS
+   ============================================================ */
+function toggleDark() {
+  settings.darkMode = !settings.darkMode;
+  document.body.classList.toggle('dark-mode', settings.darkMode);
+  saveSettings();
+  showToast(settings.darkMode ? '🌙 Dark mode on' : '☀️ Light mode on');
+}
+
+function toggleHighContrast() {
+  document.body.style.filter = document.body.style.filter ? '' : 'contrast(1.4)';
+  showToast('🔆 High contrast toggled');
+}
+
+function toggleDyslexiaMode() {
+  settings.dyslexiaFont = !settings.dyslexiaFont;
+  document.body.classList.toggle('dyslexia-mode', settings.dyslexiaFont);
+  document.getElementById('btn-dyslexia-toggle').classList.toggle('active', settings.dyslexiaFont);
+  saveSettings();
+  showToast(settings.dyslexiaFont ? '🔡 Dyslexia font on' : '🔡 Dyslexia font off');
+}
+
+function changeFontSize(delta) {
+  settings.fontSize = Math.max(12, Math.min(24, settings.fontSize + delta));
+  document.body.style.fontSize = settings.fontSize + 'px';
+  saveSettings();
+  showToast('Text size: ' + settings.fontSize + 'px');
+}
+
+/* Apply saved settings on load */
+function applySettings() {
+  if (settings.darkMode)     document.body.classList.add('dark-mode');
+  if (settings.dyslexiaFont) { document.body.classList.add('dyslexia-mode'); document.getElementById('btn-dyslexia-toggle').classList.add('active'); }
+  if (settings.fontSize !== 16) document.body.style.fontSize = settings.fontSize + 'px';
+}
+
+/* ============================================================
+   SPEECH / TTS HELPERS
+   ============================================================ */
+let currentUtterance = null;
+
+function speak(text, rate=0.85, onEnd=null) {
+  if (!window.speechSynthesis) { showToast('❌ Speech not supported'); return; }
+  stopSpeech();
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = parseFloat(rate);
+  u.lang = 'en-IN';
+  if (onEnd) u.onend = onEnd;
+  currentUtterance = u;
+  window.speechSynthesis.speak(u);
+}
+
+function stopSpeech() {
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  // Reset all pulsing buttons
+  document.querySelectorAll('.play-btn.speaking').forEach(b => b.classList.remove('speaking'));
+}
+
+/* ============================================================
+   MODULE 1 – DYSLEXIA READING MODE
+   ============================================================ */
+function updateDyslexiaDisplay() {
+  const text = document.getElementById('dyslexia-text-area').value;
+  document.getElementById('dyslexia-display').textContent = text;
+  // Update reading progress
+  if (text.length > 20) {
+    progress.readingPct = Math.min(100, progress.readingPct + 5);
+    saveProgress();
+  }
+}
+
+function updateDyslexiaSize(val) {
+  document.getElementById('dyslexia-display').style.fontSize = val + 'px';
+  document.getElementById('dyslexia-size-val').textContent = val + 'px';
+}
+
+function readDyslexiaText() {
+  const text = document.getElementById('dyslexia-text-area').value;
+  if (!text.trim()) { showToast('Please enter some text first'); return; }
+  const rate = document.getElementById('dyslexia-speed').value;
+  const btn  = document.getElementById('dyslexia-read-btn');
+  btn.textContent = '🔊 Reading…';
+  speak(text, rate, () => { btn.textContent = '🔊 Read Aloud'; });
+  progress.readingPct = Math.min(100, progress.readingPct + 10);
+  saveProgress();
+}
+
+/* ============================================================
+   MODULE 2 – AUDIO INSTRUCTIONS
+   ============================================================ */
+const AUDIO_INSTRUCTIONS = [
+  { title: 'Open Your Textbook',    body: 'Take out your textbook and open it to the page that your teacher has written on the board.' },
+  { title: 'Write Your Name',       body: 'At the top of your page, write your full name, the date, and the subject clearly.' },
+  { title: 'Read the Question',     body: 'Read each question carefully. If you do not understand, raise your hand and ask your teacher.' },
+  { title: 'Draw a Diagram',        body: 'Draw a clear diagram and label all the parts using a pencil and ruler.' },
+  { title: 'Complete the Exercise', body: 'Answer all the questions in your notebook in neat handwriting.' },
+  { title: 'Check Your Work',       body: 'After finishing, read through your answers once more to check for mistakes.' },
+];
+
+function renderAudioList() {
+  const ul = document.getElementById('audio-list');
+  ul.innerHTML = AUDIO_INSTRUCTIONS.map((item, i) => `
+    <li class="audio-item">
+      <div class="audio-number">${i+1}</div>
+      <div class="audio-content">
+        <h4>${item.title}</h4>
+        <p>${item.body}</p>
+      </div>
+      <button class="play-btn" id="play-btn-${i}" onclick="playInstruction(${i})" aria-label="Play instruction ${i+1}">▶</button>
+    </li>
+  `).join('');
+}
+
+function playInstruction(i) {
+  const item = AUDIO_INSTRUCTIONS[i];
+  const btn  = document.getElementById('play-btn-'+i);
+  // Toggle off if already speaking this one
+  if (btn.classList.contains('speaking')) { stopSpeech(); return; }
+  stopSpeech();
+  btn.classList.add('speaking');
+  btn.textContent = '⏸';
+  speak(item.title + '. ' + item.body, 0.85, () => {
+    btn.classList.remove('speaking');
+    btn.textContent = '▶';
+  });
+  progress.audioPlays++;
+  progress.audioPct = Math.min(100, progress.audioPct + 10);
+  saveProgress();
+}
+
+function speakCustom() {
+  const text = document.getElementById('tts-input').value;
+  if (!text.trim()) { showToast('Please type something first'); return; }
+  const rate = document.getElementById('tts-speed').value;
+  const btn  = document.getElementById('custom-speak-btn');
+  btn.textContent = '🔊 Speaking…';
+  speak(text, rate, () => { btn.textContent = '🔊 Speak'; });
+  progress.audioPlays++;
+  saveProgress();
+}
+
+/* ============================================================
+   MODULE 3 – VISUAL SCHEDULES
+   ============================================================ */
+const DEFAULT_SCHEDULE = [
+  { icon:'📚', name:'Morning Reading',     time:'8:30 AM', done:false },
+  { icon:'🔢', name:'Mathematics',         time:'9:15 AM', done:false },
+  { icon:'🔬', name:'Science Activity',    time:'10:30 AM',done:false },
+  { icon:'🍎', name:'Lunch Break',         time:'12:00 PM',done:false },
+  { icon:'🎨', name:'Creative Art',        time:'1:00 PM', done:false },
+  { icon:'📖', name:'Silent Reading',      time:'2:00 PM', done:false },
+  { icon:'✏️', name:'Homework Time',       time:'3:00 PM', done:false },
+];
+
+function getSchedule() { return load(KEYS.schedule) || DEFAULT_SCHEDULE; }
+function saveSchedule(s) { save(KEYS.schedule, s); }
+
+function renderSchedule() {
+  const items = getSchedule();
+  const done  = items.filter(i => i.done).length;
+  const total = items.length;
+  const pct   = total ? Math.round((done/total)*100) : 0;
+
+  document.getElementById('sched-done-count').textContent  = done;
+  document.getElementById('sched-total-count').textContent = total;
+  document.getElementById('sched-pct-label').textContent   = pct + '% Complete';
+  document.getElementById('sched-pct-bar').style.width     = pct + '%';
+
+  const ul = document.getElementById('schedule-list');
+  ul.innerHTML = items.map((item, i) => `
+    <li class="schedule-item ${item.done?'done':''}" onclick="toggleScheduleItem(${i})" tabindex="0" role="checkbox" aria-checked="${item.done}" aria-label="${item.name}">
+      <span class="sched-icon">${item.icon}</span>
+      <div class="sched-info">
+        <h4>${item.name}</h4>
+        <p>${item.time}</p>
+      </div>
+      <span class="sched-check">${item.done ? '✅' : '⬜'}</span>
+    </li>
+  `).join('');
+
+  progress.schedDone = done;
+  saveProgress();
+  updateHomeProgress();
+}
+
+function toggleScheduleItem(i) {
+  const items = getSchedule();
+  items[i].done = !items[i].done;
+  saveSchedule(items);
+  renderSchedule();
+  showToast(items[i].done ? '✅ '+items[i].name+' completed!' : '⬜ Marked incomplete');
+}
+
+function addScheduleItem() {
+  const name = document.getElementById('sched-name').value.trim();
+  const time = document.getElementById('sched-time').value.trim();
+  const icon = document.getElementById('sched-icon').value;
+  if (!name) { showToast('Please enter an activity name'); return; }
+  const items = getSchedule();
+  items.push({ icon, name, time: time || '—', done: false });
+  saveSchedule(items);
+  document.getElementById('sched-name').value = '';
+  document.getElementById('sched-time').value = '';
+  renderSchedule();
+  showToast('➕ Activity added!');
+}
+
+function clearSchedule() {
+  saveSchedule(DEFAULT_SCHEDULE.map(i => ({...i, done:false})));
+  renderSchedule();
+  showToast('🔄 Schedule reset');
+}
+
+/* ============================================================
+   MODULE 4 – SIMPLIFIED LEARNING
+   ============================================================ */
+const LESSONS = {
+  science: {
+    icon: '🔬', title: 'The Solar System', level: 'Simple',
+    body: `Our solar system has one star — the Sun. Eight planets travel around the Sun. The Sun gives us light and warmth.\n\nThe planets in order are: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune.\n\nEarth is the third planet. It is the only planet where we know life exists. It has water, air, and the right temperature for living things.`,
+    visual: '☀️ 🪐 🌍 🌕 🚀',
+    quiz: {
+      q: 'Which planet do we live on?',
+      options: ['🪐 Saturn', '🌍 Earth', '☀️ Sun', '🔴 Mars'],
+      answer: 1,
+    }
+  },
+  maths: {
+    icon: '🔢', title: 'Fractions – Easy Guide', level: 'Simple',
+    body: `A fraction shows part of a whole thing.\n\nImagine a pizza cut into 4 equal slices. If you eat 1 slice, you have eaten 1 out of 4 parts.\n\nWe write this as: 1/4 (one-quarter).\n\nThe bottom number (4) tells us how many equal parts there are total.\nThe top number (1) tells us how many parts we have.`,
+    visual: '🍕 = ¼ + ¼ + ¼ + ¼',
+    quiz: {
+      q: 'In the fraction 3/5, what does the number 5 mean?',
+      options: ['Total parts we have', 'Total equal parts', 'Number of pizzas', 'None of these'],
+      answer: 1,
+    }
+  },
+  english: {
+    icon: '📖', title: 'Nouns – People, Places & Things', level: 'Simple',
+    body: `A noun is a naming word. It names a person, place, animal, or thing.\n\nExamples:\n• Person → teacher, doctor, child\n• Place  → school, market, river\n• Animal → dog, elephant, parrot\n• Thing  → book, pencil, table\n\nNouns can be singular (one) or plural (many).\nExample: one book → many books.`,
+    visual: '🧑 🏫 🐘 📚',
+    quiz: {
+      q: 'Which of these is a noun?',
+      options: ['🏃 Running', '🌈 Beautiful', '📖 Book', '⚡ Quickly'],
+      answer: 2,
+    }
+  },
+  social: {
+    icon: '🌍', title: 'Our Community', level: 'Simple',
+    body: `A community is a group of people who live and work together in one area. Everyone in a community helps each other.\n\nPeople in a community have different jobs:\n• Doctors keep us healthy.\n• Teachers help us learn.\n• Farmers grow our food.\n• Police officers keep us safe.\n\nWe should respect and help everyone in our community.`,
+    visual: '👨‍⚕️ 👩‍🏫 👨‍🌾 👮',
+    quiz: {
+      q: 'Who grows our food?',
+      options: ['👨‍⚕️ Doctor', '👩‍🏫 Teacher', '👨‍🌾 Farmer', '👮 Police Officer'],
+      answer: 2,
+    }
+  },
+};
+
+let currentSubject = 'science';
+let quizAnswered   = {};
+
+function switchSubject(btn, subject) {
+  document.querySelectorAll('.subject-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+  btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+  currentSubject = subject;
+  renderLesson(subject);
+}
+
+function renderLesson(subject) {
+  const l  = LESSONS[subject];
+  const qa = quizAnswered[subject];
+
+  document.getElementById('lesson-content').innerHTML = `
+    <div class="lesson-card">
+      <div class="lesson-topic">
+        <span class="lesson-icon">${l.icon}</span>
+        <h3>${l.title}</h3>
+        <span class="lesson-level">${l.level}</span>
+      </div>
+      <div class="lesson-body">${l.body.replace(/\n/g,'<br>')}</div>
+      <div class="visual-box" aria-label="Visual aid">${l.visual}</div>
+      <button class="btn-primary" onclick="speakLesson('${subject}')" style="margin-bottom:12px;">
+        🔊 Listen to Lesson
+      </button>
+      <div class="quiz-section">
+        <h4>❓ Quick Quiz</h4>
+        <p style="font-size:0.82rem;color:var(--text);margin-bottom:10px;">${l.quiz.q}</p>
+        ${l.quiz.options.map((opt, i) => `
+          <button class="quiz-option ${qa!==undefined ? (i===l.quiz.answer?'correct':(i===qa&&qa!==l.quiz.answer?'wrong':'')) : ''}"
+            onclick="answerQuiz('${subject}', ${i})"
+            ${qa!==undefined?'disabled':''} aria-label="Option: ${opt}">
+            ${opt}
+          </button>
+        `).join('')}
+        ${qa !== undefined ? `
+          <div class="quiz-feedback ${qa===l.quiz.answer?'ok':'bad'}">
+            ${qa===l.quiz.answer ? '✅ Correct! Well done.' : '❌ Not quite. The correct answer is highlighted in green.'}
+          </div>` : ''}
+      </div>
+    </div>
+    <div class="info-card" style="border-left:4px solid var(--sky);">
+      <h3>📘 NCF 2023 – Differentiated Content</h3>
+      <p>This simplified lesson presents curriculum content in a reduced-vocabulary, step-by-step format that supports learners at different reading levels — a core principle of NCF 2023's differentiated instruction framework.</p>
+    </div>
+  `;
+}
+
+function speakLesson(subject) {
+  const l = LESSONS[subject];
+  const plain = l.body.replace(/\n/g, '. ').replace(/•/g, '');
+  speak(l.title + '. ' + plain, 0.85);
+  progress.audioPlays++;
+  saveProgress();
+}
+
+function answerQuiz(subject, choice) {
+  quizAnswered[subject] = choice;
+  const l = LESSONS[subject];
+  if (choice === l.quiz.answer) {
+    progress.quizAnswers++;
+    saveProgress();
+    showToast('🌟 Correct! +1 point');
+  } else {
+    showToast('❌ Try again next time!');
+  }
+  renderLesson(subject);
+}
+
+/* ============================================================
+   NOTES
+   ============================================================ */
+function getNotes() { return load(KEYS.notes) || []; }
+
+function insertNoteTemplate(type) {
+  const templates = {
+    todo:     '✅ To-Do:\n• \n• \n• ',
+    question: '❓ My Question:\n\n',
+    idea:     '💡 My Idea:\n\n',
+    reminder: '⏰ Reminder:\n\nDate: \nTime: \nNote: ',
+  };
+  const ta = document.getElementById('notes-area');
+  ta.value = templates[type] || '';
+  ta.focus();
+}
+
+function saveNote() {
+  const text = document.getElementById('notes-area').value.trim();
+  if (!text) { showToast('Please write something first'); return; }
+  const notes = getNotes();
+  notes.unshift({ text, time: new Date().toLocaleString('en-IN') });
+  save(KEYS.notes, notes);
+  document.getElementById('notes-area').value = '';
+  progress.notesSaved++;
+  saveProgress();
+  renderNotes();
+  showToast('💾 Note saved!');
+}
+
+function deleteNote(i) {
+  const notes = getNotes();
+  notes.splice(i, 1);
+  save(KEYS.notes, notes);
+  renderNotes();
+  showToast('🗑️ Note deleted');
+}
+
+function renderNotes() {
+  const notes = getNotes();
+  const ul = document.getElementById('saved-notes-list');
+  if (!notes.length) {
+    ul.innerHTML = '<li style="font-size:0.82rem;color:var(--muted);padding:10px 0;">No saved notes yet. Write something above!</li>';
+    return;
+  }
+  ul.innerHTML = notes.map((n, i) => `
+    <li class="saved-note-item">
+      <button class="note-del" onclick="deleteNote(${i})" aria-label="Delete note">🗑️</button>
+      <div class="note-time">${n.time}</div>
+      <div class="note-text">${n.text.replace(/\n/g,'<br>')}</div>
+    </li>
+  `).join('');
+}
+
+/* ============================================================
+   PROGRESS & BADGES
+   ============================================================ */
+const BADGES = [
+  { icon:'📖', name:'First Read',    check: p => p.readingPct >= 10 },
+  { icon:'🔊', name:'Good Listener', check: p => p.audioPlays >= 3 },
+  { icon:'🧩', name:'Quiz Starter',  check: p => p.quizAnswers >= 1 },
+  { icon:'🌟', name:'Quiz Star',     check: p => p.quizAnswers >= 5 },
+  { icon:'📝', name:'Note Taker',    check: p => p.notesSaved >= 1 },
+  { icon:'🗓️', name:'Scheduler',    check: p => p.schedDone >= 3 },
+  { icon:'🏆', name:'Super Learner', check: p => p.quizAnswers>=5 && p.notesSaved>=3 },
+  { icon:'💡', name:'Inclusive Hero',check: p => p.readingPct>=50 && p.audioPct>=50 },
+];
+
+function renderProgress() {
+  document.getElementById('stat-quiz').textContent  = progress.quizAnswers;
+  document.getElementById('stat-notes').textContent = progress.notesSaved;
+  document.getElementById('stat-sched').textContent = progress.schedDone;
+  document.getElementById('stat-audio').textContent = progress.audioPlays;
+
+  const wall = document.getElementById('badge-wall');
+  wall.innerHTML = BADGES.map(b => {
+    const earned = b.check(progress);
+    return `
+      <div class="achieve-badge ${earned?'earned':'locked'}" title="${earned?'Earned!':'Locked'}">
+        <span class="badge-icon">${b.icon}</span>
+        <span class="badge-name">${b.name}</span>
+        ${earned ? '<span style="font-size:0.6rem;color:var(--green);font-weight:700;">EARNED</span>' : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+function resetProgress() {
+  if (!confirm('Reset all progress and badges?')) return;
+  progress = { quizAnswers:0, notesSaved:0, schedDone:0, audioPlays:0, readingPct:0, audioPct:0 };
+  quizAnswered = {};
+  saveProgress();
+  renderProgress();
+  showToast('🔄 Progress reset');
+}
+
+/* ============================================================
+   HOME PROGRESS BARS
+   ============================================================ */
+function updateHomeProgress() {
+  const rp = progress.readingPct || 0;
+  const ap = progress.audioPct   || 0;
+  const items = getSchedule();
+  const done  = items.filter(i => i.done).length;
+  const sp    = items.length ? Math.round((done/items.length)*100) : 0;
+
+  const set = (id, pct) => {
+    const el = document.getElementById(id);
+    const la = document.getElementById(id+'-pct');
+    if (el) el.style.width = pct+'%';
+    if (la) la.textContent = pct+'%';
+  };
+  set('prog-reading', rp);
+  set('prog-audio',   ap);
+  set('prog-sched',   sp);
+}
+
+function updateProgressUI() {
+  updateHomeProgress();
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function init() {
+  applySettings();
+  renderAudioList();
+  renderLesson('science');
+  renderNotes();
+  updateHomeProgress();
+  // Register service worker only when hosted (not in sandboxed previews)
+  // This prevents the 404 error when running inside claude.ai preview
+  if ('serviceWorker' in navigator) {
+    const swAllowed = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    const notPreview = !location.hostname.includes('claudeusercontent');
+    if (swAllowed && notPreview) {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(() => console.log('✅ SW registered – offline mode active'))
+        .catch(e => console.warn('SW registration skipped:', e.message));
+    } else {
+      console.log('ℹ️ Service Worker not registered in preview – will activate on hosted deployment');
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

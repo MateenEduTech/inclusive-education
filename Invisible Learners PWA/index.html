@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0f2a4a">
+<meta name="description" content="Invisible Learners – Tracking Seasonal & Migrant Students Continuity App by Mateen Yousuf">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Invisible Learners">
+<link rel="manifest" href="manifest.json">
+<title>Invisible Learners – J&K Student Tracker</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Noto+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+
+:root {
+  --navy: #0a1e35;
+  --navy2: #0f2a4a;
+  --teal: #00bfa5;
+  --teal2: #00897b;
+  --gold: #ffb300;
+  --gold2: #e65100;
+  --slate: #1c3552;
+  --mist: #b0bec5;
+  --white: #eceff1;
+  --danger: #ef5350;
+  --success: #66bb6a;
+  --warn: #ffa726;
+  --card: rgba(15,42,74,0.85);
+  --border: rgba(0,191,165,0.18);
+  --radius: 14px;
+  --font-head: 'Rajdhani', sans-serif;
+  --font-body: 'Noto Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--navy);
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── BACKGROUND TEXTURE ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 0%, rgba(0,191,165,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 90% 100%, rgba(255,179,0,0.06) 0%, transparent 60%),
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(0,191,165,0.03) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(0,191,165,0.03) 40px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── SPLASH SCREEN ── */
+#splash {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--navy);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 20px;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+#splash.hide { opacity: 0; transform: scale(1.04); pointer-events: none; }
+
+.splash-logo {
+  width: 100px; height: 100px;
+  background: linear-gradient(135deg, var(--teal), var(--gold));
+  border-radius: 28px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px;
+  box-shadow: 0 0 60px rgba(0,191,165,0.4);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%,100% { box-shadow: 0 0 40px rgba(0,191,165,0.3); }
+  50% { box-shadow: 0 0 80px rgba(0,191,165,0.6), 0 0 120px rgba(0,191,165,0.2); }
+}
+.splash-title {
+  font-family: var(--font-head);
+  font-size: 2rem; font-weight: 700;
+  letter-spacing: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  text-align: center;
+}
+.splash-sub { font-size: 0.85rem; color: var(--mist); letter-spacing: 1px; text-align: center; }
+.splash-loader {
+  width: 200px; height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px; overflow: hidden; margin-top: 20px;
+}
+.splash-bar {
+  height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+  border-radius: 10px;
+  animation: load-bar 2.2s ease forwards;
+}
+@keyframes load-bar { to { width: 100%; } }
+
+/* ── INSTALL BANNER ── */
+#install-banner {
+  display: none;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: linear-gradient(90deg, var(--teal2), var(--teal));
+  padding: 12px 20px;
+  align-items: center; justify-content: space-between; gap: 12px;
+  font-size: 0.85rem; font-weight: 600;
+}
+#install-banner.show { display: flex; }
+.install-btn {
+  background: white; color: var(--teal2);
+  border: none; border-radius: 8px;
+  padding: 6px 16px; font-weight: 700; cursor: pointer;
+  font-size: 0.8rem; white-space: nowrap;
+}
+.close-banner { background: none; border: none; color: white; cursor: pointer; font-size: 1.2rem; }
+
+/* ── SYNC STATUS BAR ── */
+#sync-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 998;
+  height: 3px;
+  background: transparent;
+  transition: background 0.3s;
+}
+#sync-bar.syncing {
+  background: linear-gradient(90deg, var(--teal), var(--gold), var(--teal));
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+/* ── LAYOUT ── */
+#app {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+}
+
+/* ── HEADER ── */
+header {
+  background: rgba(10,30,53,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; gap: 14px;
+  height: 62px;
+}
+.header-logo {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--teal), var(--gold));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.header-title {
+  font-family: var(--font-head);
+  font-size: 1.1rem; font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+.header-title small {
+  display: block; font-size: 0.65rem;
+  color: var(--teal); font-weight: 500; letter-spacing: 2px;
+  font-family: var(--font-body);
+}
+.header-right {
+  margin-left: auto;
+  display: flex; align-items: center; gap: 10px;
+}
+.sync-indicator {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.72rem; color: var(--mist);
+}
+.sync-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--success);
+}
+.sync-dot.offline { background: var(--danger); animation: blink 1.5s ease-in-out infinite; }
+.sync-dot.syncing { background: var(--gold); animation: blink 0.6s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+.menu-btn {
+  background: none; border: 1px solid var(--border);
+  border-radius: 8px; width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--white); font-size: 1.1rem;
+}
+
+/* ── NAV TABS ── */
+nav.tabs {
+  background: rgba(10,30,53,0.9);
+  border-bottom: 1px solid var(--border);
+  display: flex; overflow-x: auto; gap: 0;
+  scrollbar-width: none;
+}
+nav.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex: 0 0 auto;
+  padding: 0 18px; height: 46px;
+  background: none; border: none;
+  color: var(--mist); cursor: pointer;
+  font-family: var(--font-head);
+  font-size: 0.85rem; font-weight: 600;
+  letter-spacing: 1px; white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+  display: flex; align-items: center; gap: 6px;
+}
+.tab-btn:hover { color: var(--teal); }
+.tab-btn.active { color: var(--teal); border-bottom-color: var(--teal); }
+.tab-badge {
+  background: var(--danger); color: white;
+  border-radius: 10px; padding: 1px 6px;
+  font-size: 0.7rem; font-weight: 700;
+}
+
+/* ── MAIN CONTENT ── */
+main {
+  flex: 1;
+  padding: 20px;
+  max-width: 960px; margin: 0 auto; width: 100%;
+}
+
+/* ── PAGE SECTIONS ── */
+.page { display: none; animation: fadeIn 0.3s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── CARDS ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+  backdrop-filter: blur(10px);
+}
+.card-title {
+  font-family: var(--font-head);
+  font-size: 1rem; font-weight: 700;
+  letter-spacing: 1px; color: var(--teal);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* ── DASHBOARD STATS ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+@media (min-width: 600px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+.stat-card {
+  background: var(--slate);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 14px;
+  text-align: center;
+  position: relative; overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.stat-card:hover { transform: translateY(-2px); border-color: var(--teal); }
+.stat-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.stat-card.teal::after { background: linear-gradient(90deg, var(--teal), var(--teal2)); }
+.stat-card.gold::after { background: linear-gradient(90deg, var(--gold), var(--gold2)); }
+.stat-card.danger::after { background: linear-gradient(90deg, var(--danger), #c62828); }
+.stat-card.success::after { background: linear-gradient(90deg, var(--success), #2e7d32); }
+.stat-num {
+  font-family: var(--font-head);
+  font-size: 2.2rem; font-weight: 700;
+  line-height: 1;
+}
+.stat-card.teal .stat-num { color: var(--teal); }
+.stat-card.gold .stat-num { color: var(--gold); }
+.stat-card.danger .stat-num { color: var(--danger); }
+.stat-card.success .stat-num { color: var(--success); }
+.stat-label { font-size: 0.72rem; color: var(--mist); margin-top: 4px; letter-spacing: 0.5px; }
+
+/* ── AUTHOR CARD ── */
+.author-card {
+  background: linear-gradient(135deg, var(--slate), var(--navy2));
+  border: 1px solid rgba(255,179,0,0.2);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 20px;
+}
+.author-photo {
+  width: 72px; height: 72px; border-radius: 50%;
+  border: 3px solid var(--gold);
+  object-fit: cover; flex-shrink: 0;
+  box-shadow: 0 0 20px rgba(255,179,0,0.3);
+}
+.author-photo-placeholder {
+  width: 72px; height: 72px; border-radius: 50%;
+  border: 3px solid var(--gold);
+  background: var(--slate);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; flex-shrink: 0;
+}
+.author-name {
+  font-family: var(--font-head);
+  font-size: 1.2rem; font-weight: 700; color: var(--gold);
+}
+.author-role { font-size: 0.8rem; color: var(--mist); margin-top: 2px; }
+.author-dept { font-size: 0.75rem; color: var(--teal); margin-top: 2px; letter-spacing: 0.5px; }
+
+/* ── AT-RISK ALERTS ── */
+.alert-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px;
+  background: rgba(239,83,80,0.08);
+  border: 1px solid rgba(239,83,80,0.2);
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+.alert-icon { font-size: 1.3rem; flex-shrink: 0; }
+.alert-name { font-weight: 600; font-size: 0.9rem; }
+.alert-reason { font-size: 0.75rem; color: var(--mist); }
+.alert-badge {
+  margin-left: auto; flex-shrink: 0;
+  background: var(--danger); color: white;
+  font-size: 0.7rem; font-weight: 700;
+  padding: 2px 8px; border-radius: 20px;
+}
+
+/* ── FORMS ── */
+.form-grid { display: grid; gap: 12px; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group label { font-size: 0.78rem; color: var(--teal); font-weight: 600; letter-spacing: 0.5px; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(10,30,53,0.8);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+  width: 100%;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(0,191,165,0.1); }
+.form-group select option { background: var(--navy); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 20px; border-radius: 10px;
+  border: none; cursor: pointer;
+  font-family: var(--font-head);
+  font-size: 0.9rem; font-weight: 600;
+  letter-spacing: 1px;
+  transition: all 0.2s ease;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--teal), var(--teal2));
+  color: white;
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0,191,165,0.4); }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: var(--navy);
+}
+.btn-gold:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(255,179,0,0.4); }
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--white);
+}
+.btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+.btn-danger {
+  background: linear-gradient(135deg, var(--danger), #c62828);
+  color: white;
+}
+.btn-sm { padding: 6px 14px; font-size: 0.78rem; }
+.btn-full { width: 100%; }
+
+/* ── STUDENT LIST ── */
+.search-bar {
+  display: flex; gap: 10px; margin-bottom: 16px;
+}
+.search-bar input {
+  flex: 1;
+  background: rgba(10,30,53,0.8);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 16px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  outline: none;
+}
+.search-bar input:focus { border-color: var(--teal); }
+
+.student-card {
+  background: var(--slate);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.student-card:hover { border-color: var(--teal); transform: translateX(3px); }
+.student-avatar {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal2), var(--teal));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-head);
+  font-size: 1.1rem; font-weight: 700;
+  flex-shrink: 0;
+}
+.student-info { flex: 1; min-width: 0; }
+.student-name { font-weight: 600; font-size: 0.95rem; }
+.student-meta { font-size: 0.75rem; color: var(--mist); margin-top: 2px; }
+.student-status {
+  flex-shrink: 0;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px;
+}
+.status-present { background: rgba(102,187,106,0.15); color: var(--success); border: 1px solid rgba(102,187,106,0.3); }
+.status-migrated { background: rgba(255,179,0,0.15); color: var(--gold); border: 1px solid rgba(255,179,0,0.3); }
+.status-atrisk { background: rgba(239,83,80,0.15); color: var(--danger); border: 1px solid rgba(239,83,80,0.3); }
+.status-returned { background: rgba(0,191,165,0.15); color: var(--teal); border: 1px solid rgba(0,191,165,0.3); }
+
+/* ── QR CODE ── */
+.qr-container {
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+#qr-output {
+  background: white; padding: 16px; border-radius: 12px;
+  width: 200px; height: 200px;
+  display: flex; align-items: center; justify-content: center;
+}
+#qr-output svg { width: 100%; height: 100%; }
+
+/* ── COMPETENCY TRACKER ── */
+.subject-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+}
+@media (min-width: 600px) { .subject-grid { grid-template-columns: repeat(3, 1fr); } }
+.subject-card {
+  background: var(--slate);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.subject-card:hover { border-color: var(--teal); }
+.subject-icon { font-size: 2rem; margin-bottom: 6px; }
+.subject-name { font-family: var(--font-head); font-size: 0.9rem; font-weight: 600; }
+.subject-level { font-size: 0.72rem; color: var(--mist); margin-top: 3px; }
+.progress-bar {
+  height: 5px; background: rgba(255,255,255,0.1);
+  border-radius: 10px; overflow: hidden; margin-top: 8px;
+}
+.progress-fill {
+  height: 100%; border-radius: 10px;
+  background: linear-gradient(90deg, var(--teal), var(--teal2));
+  transition: width 0.5s ease;
+}
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 500;
+  background: rgba(5,15,30,0.85); backdrop-filter: blur(6px);
+  align-items: flex-end; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0;
+  width: 100%; max-width: 600px;
+  max-height: 85vh; overflow-y: auto;
+  padding: 24px 20px;
+  animation: slideUp 0.3s ease;
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.modal-handle {
+  width: 40px; height: 4px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px; margin: 0 auto 20px;
+}
+.modal-title {
+  font-family: var(--font-head);
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--teal); margin-bottom: 18px;
+}
+.modal-close {
+  position: absolute; top: 12px; right: 16px;
+  background: none; border: none; color: var(--mist);
+  font-size: 1.4rem; cursor: pointer;
+}
+
+/* ── ANALYTICS ── */
+.risk-meter {
+  display: flex; flex-direction: column; gap: 10px; margin-top: 8px;
+}
+.risk-item {
+  display: flex; align-items: center; gap: 12px;
+}
+.risk-label { font-size: 0.82rem; min-width: 120px; }
+.risk-bar-wrap { flex: 1; height: 8px; background: rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; }
+.risk-fill { height: 100%; border-radius: 10px; }
+.risk-high { background: var(--danger); }
+.risk-med { background: var(--warn); }
+.risk-low { background: var(--success); }
+.risk-val { font-size: 0.8rem; font-family: var(--font-head); min-width: 30px; text-align: right; }
+
+/* ── NOTES ── */
+.note-item {
+  background: var(--slate);
+  border-left: 3px solid var(--teal);
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 8px;
+}
+.note-student { font-weight: 600; font-size: 0.85rem; }
+.note-text { font-size: 0.8rem; color: var(--mist); margin-top: 3px; }
+.note-date { font-size: 0.72rem; color: rgba(176,190,197,0.5); margin-top: 4px; }
+
+/* ── MIGRATION MAP ── */
+.migration-list { display: flex; flex-direction: column; gap: 8px; }
+.migration-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  background: var(--slate);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.migration-route {
+  flex: 1;
+  font-size: 0.85rem; font-weight: 500;
+}
+.migration-arrow { color: var(--teal); font-size: 1rem; }
+.migration-date { font-size: 0.72rem; color: var(--mist); }
+
+/* ── SETTINGS ── */
+.settings-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.settings-item:last-child { border-bottom: none; }
+.settings-icon { font-size: 1.4rem; width: 36px; }
+.settings-info { flex: 1; }
+.settings-name { font-weight: 600; font-size: 0.9rem; }
+.settings-desc { font-size: 0.75rem; color: var(--mist); margin-top: 2px; }
+.toggle-switch {
+  width: 44px; height: 24px; border-radius: 12px;
+  background: rgba(255,255,255,0.1);
+  position: relative; cursor: pointer;
+  flex-shrink: 0; transition: background 0.3s ease;
+}
+.toggle-switch.on { background: var(--teal); }
+.toggle-switch::after {
+  content: '';
+  width: 18px; height: 18px; border-radius: 50%;
+  background: white;
+  position: absolute; top: 3px; left: 3px;
+  transition: left 0.3s ease;
+}
+.toggle-switch.on::after { left: 23px; }
+
+/* ── TOAST ── */
+#toast {
+  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+  background: var(--teal2); color: white;
+  padding: 10px 20px; border-radius: 50px;
+  font-size: 0.85rem; font-weight: 600;
+  z-index: 9000; opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none; white-space: nowrap;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(-6px); }
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  position: sticky; bottom: 0;
+  background: rgba(10,30,53,0.97);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.bnav-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 10px 4px;
+  background: none; border: none;
+  color: var(--mist); cursor: pointer;
+  font-size: 0.6rem; gap: 4px;
+  font-family: var(--font-body);
+  transition: color 0.2s ease;
+  letter-spacing: 0.3px;
+}
+.bnav-btn .icon { font-size: 1.4rem; transition: transform 0.2s ease; }
+.bnav-btn.active { color: var(--teal); }
+.bnav-btn.active .icon { transform: scale(1.15); }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align: center; padding: 40px 20px;
+  color: var(--mist);
+}
+.empty-icon { font-size: 3rem; margin-bottom: 12px; }
+.empty-text { font-size: 0.9rem; }
+
+/* ── SECTION HEADER ── */
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--font-head);
+  font-size: 1.2rem; font-weight: 700;
+  letter-spacing: 1px;
+}
+.section-title span { color: var(--teal); }
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px; background: var(--border);
+  margin: 16px 0;
+}
+
+/* ── COMPETENCY LEVELS ── */
+.level-pill {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 0.72rem; font-weight: 700;
+}
+.level-fln { background: rgba(255,179,0,0.15); color: var(--gold); border: 1px solid rgba(255,179,0,0.3); }
+.level-prep { background: rgba(0,191,165,0.15); color: var(--teal); border: 1px solid rgba(0,191,165,0.3); }
+.level-mid { background: rgba(102,187,106,0.15); color: var(--success); border: 1px solid rgba(102,187,106,0.3); }
+
+/* ── CHAPTER PROGRESS ── */
+.chapter-list { display: flex; flex-direction: column; gap: 8px; }
+.chapter-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.chapter-check {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; cursor: pointer; font-size: 0.8rem;
+  transition: all 0.2s ease;
+}
+.chapter-check.done { background: var(--teal); border-color: var(--teal); }
+.chapter-name { font-size: 0.85rem; flex: 1; }
+.chapter-date { font-size: 0.7rem; color: var(--mist); }
+
+/* misc */
+.tag {
+  display: inline-block;
+  background: rgba(0,191,165,0.12);
+  border: 1px solid rgba(0,191,165,0.2);
+  color: var(--teal);
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 0.72rem; font-weight: 600;
+}
+.flex-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.text-muted { color: var(--mist); font-size: 0.82rem; }
+.text-gold { color: var(--gold); }
+.text-teal { color: var(--teal); }
+.text-danger { color: var(--danger); }
+</style>
+</head>
+<body>
+
+<!-- SYNC BAR -->
+<div id="sync-bar"></div>
+
+<!-- INSTALL BANNER -->
+<div id="install-banner">
+  <span>📲 Install Invisible Learners App</span>
+  <button class="install-btn" id="install-btn">Install</button>
+  <button class="close-banner" id="close-banner">✕</button>
+</div>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo">👁️</div>
+  <div class="splash-title">INVISIBLE LEARNERS</div>
+  <div class="splash-sub">J&K Seasonal & Migrant Student Tracker</div>
+  <div class="splash-loader"><div class="splash-bar"></div></div>
+  <div class="text-muted mt-2" style="font-size:0.75rem">Loading offline data…</div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- APP -->
+<div id="app">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-logo">👁️</div>
+    <div class="header-title">
+      INVISIBLE LEARNERS
+      <small>JK-BOSE STUDENT TRACKER</small>
+    </div>
+    <div class="header-right">
+      <div class="sync-indicator">
+        <div class="sync-dot" id="sync-dot"></div>
+        <span id="sync-label">Online</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- TAB NAV -->
+  <nav class="tabs" id="tab-nav">
+    <button class="tab-btn active" data-tab="dashboard">📊 Dashboard</button>
+    <button class="tab-btn" data-tab="students">👨‍🎓 Students <span class="tab-badge" id="badge-count">0</span></button>
+    <button class="tab-btn" data-tab="add-student">➕ Add</button>
+    <button class="tab-btn" data-tab="migration">🗺️ Migration</button>
+    <button class="tab-btn" data-tab="competency">📚 Competency</button>
+    <button class="tab-btn" data-tab="analytics">📈 Analytics</button>
+    <button class="tab-btn" data-tab="notes">📝 Notes</button>
+    <button class="tab-btn" data-tab="settings">⚙️ Settings</button>
+  </nav>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- ═══════════ DASHBOARD ═══════════ -->
+    <div class="page active" id="page-dashboard">
+
+      <div class="author-card">
+        <img src="author.jpg" class="author-photo" id="author-photo" alt="Mateen Yousuf" onerror="this.style.display='none';document.getElementById('author-placeholder').style.display='flex'">
+        <div class="author-photo-placeholder" id="author-placeholder" style="display:none">👨‍💼</div>
+        <div>
+          <div class="author-name">Mateen Yousuf</div>
+          <div class="author-role">Teacher & Developer</div>
+          <div class="author-dept">School Education Department, J&K</div>
+          <div class="flex-row mt-1">
+            <span class="tag">📡 Offline-First PWA</span>
+            <span class="tag">🏔️ J&K</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card teal" onclick="switchTab('students')">
+          <div class="stat-num" id="stat-total">0</div>
+          <div class="stat-label">TOTAL STUDENTS</div>
+        </div>
+        <div class="stat-card gold" onclick="switchTab('migration')">
+          <div class="stat-num" id="stat-migrated">0</div>
+          <div class="stat-label">MIGRATED</div>
+        </div>
+        <div class="stat-card danger" onclick="switchTab('analytics')">
+          <div class="stat-num" id="stat-atrisk">0</div>
+          <div class="stat-label">AT-RISK</div>
+        </div>
+        <div class="stat-card success">
+          <div class="stat-num" id="stat-returned">0</div>
+          <div class="stat-label">RETURNED</div>
+        </div>
+      </div>
+
+      <!-- AT-RISK ALERTS -->
+      <div class="card">
+        <div class="card-title">⚠️ AT-RISK ALERTS</div>
+        <div id="alert-list">
+          <div class="empty-state">
+            <div class="empty-icon">✅</div>
+            <div class="empty-text">No at-risk students detected</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECENT ACTIVITY -->
+      <div class="card">
+        <div class="card-title">🕐 RECENT ACTIVITY</div>
+        <div id="activity-list">
+          <div class="text-muted" style="font-size:0.82rem">No recent activity yet. Start by adding students.</div>
+        </div>
+      </div>
+
+      <!-- SYNC QUEUE -->
+      <div class="card">
+        <div class="card-title">☁️ SYNC STATUS</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <div>
+            <div style="font-size:0.85rem">Unsynced records: <span class="text-teal" id="unsync-count">0</span></div>
+            <div class="text-muted" style="margin-top:4px" id="last-sync-label">Last sync: Never</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="triggerSync()">🔄 Sync Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ STUDENTS ═══════════ -->
+    <div class="page" id="page-students">
+      <div class="section-header">
+        <div class="section-title">STUDENT <span>REGISTRY</span></div>
+        <button class="btn btn-primary btn-sm" onclick="switchTab('add-student')">➕ Add</button>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="student-search" placeholder="🔍 Search by name, ID, school…" oninput="renderStudents()">
+        <select id="filter-status" style="background:rgba(10,30,53,0.8);border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--white);font-family:var(--font-body);outline:none" onchange="renderStudents()">
+          <option value="">All</option>
+          <option value="present">Present</option>
+          <option value="migrated">Migrated</option>
+          <option value="atrisk">At-Risk</option>
+          <option value="returned">Returned</option>
+        </select>
+      </div>
+
+      <div id="student-list">
+        <div class="empty-state">
+          <div class="empty-icon">👨‍🎓</div>
+          <div class="empty-text">No students yet. Tap ➕ Add to register a student.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ ADD STUDENT ═══════════ -->
+    <div class="page" id="page-add-student">
+      <div class="section-header">
+        <div class="section-title">ADD <span>STUDENT</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">👤 PERSONAL DETAILS</div>
+        <div class="form-grid">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="s-name" placeholder="Student name">
+            </div>
+            <div class="form-group">
+              <label>Student ID</label>
+              <input type="text" id="s-id" placeholder="Auto-generated" readonly style="opacity:0.6">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Age</label>
+              <input type="number" id="s-age" placeholder="10" min="5" max="18">
+            </div>
+            <div class="form-group">
+              <label>Gender</label>
+              <select id="s-gender">
+                <option value="">Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Class / Grade</label>
+            <select id="s-class">
+              <option value="">Select Class</option>
+              <option>Class 1</option><option>Class 2</option><option>Class 3</option>
+              <option>Class 4</option><option>Class 5</option><option>Class 6</option>
+              <option>Class 7</option><option>Class 8</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Father's Name</label>
+              <input type="text" id="s-father" placeholder="Father's name">
+            </div>
+            <div class="form-group">
+              <label>Mother's Name</label>
+              <input type="text" id="s-mother" placeholder="Mother's name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Phone / Contact</label>
+            <input type="tel" id="s-phone" placeholder="Contact number">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🏫 SCHOOL DETAILS</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Current School</label>
+            <input type="text" id="s-school" placeholder="School name">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>District</label>
+              <select id="s-district">
+                <option value="">Select District</option>
+                <option>Srinagar</option><option>Jammu</option><option>Anantnag</option>
+                <option>Baramulla</option><option>Sopore</option><option>Pulwama</option>
+                <option>Budgam</option><option>Kupwara</option><option>Bandipora</option>
+                <option>Ganderbal</option><option>Kulgam</option><option>Shopian</option>
+                <option>Rajouri</option><option>Poonch</option><option>Doda</option>
+                <option>Kishtwar</option><option>Ramban</option><option>Reasi</option>
+                <option>Kathua</option><option>Udhampur</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Block</label>
+              <input type="text" id="s-block" placeholder="Block name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Migration Status</label>
+            <select id="s-status">
+              <option value="present">Currently Present</option>
+              <option value="migrated">Migrated / Away</option>
+              <option value="returned">Recently Returned</option>
+              <option value="atrisk">At-Risk of Dropout</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📚 LEARNING LEVEL</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>FLN Level (PARAKH)</label>
+            <select id="s-fln">
+              <option value="">Not Assessed</option>
+              <option>Pre-Literacy (Foundational)</option>
+              <option>Literacy Level 1</option>
+              <option>Literacy Level 2</option>
+              <option>Numeracy Level 1</option>
+              <option>Numeracy Level 2</option>
+              <option>Grade-Level Competency</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Notes / Remarks</label>
+            <textarea id="s-notes" rows="2" placeholder="Any special observations…"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-full" style="margin-bottom:12px" onclick="saveStudent()">💾 SAVE STUDENT</button>
+      <button class="btn btn-outline btn-full" onclick="clearStudentForm()">🔄 Clear Form</button>
+    </div>
+
+    <!-- ═══════════ MIGRATION ═══════════ -->
+    <div class="page" id="page-migration">
+      <div class="section-header">
+        <div class="section-title">MIGRATION <span>LOG</span></div>
+        <button class="btn btn-primary btn-sm" onclick="document.getElementById('modal-migration').classList.add('open')">➕ Log</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📊 MIGRATION OVERVIEW</div>
+        <div class="stats-grid" style="margin-bottom:0">
+          <div class="stat-card gold" style="padding:12px">
+            <div class="stat-num" style="font-size:1.6rem" id="m-total">0</div>
+            <div class="stat-label">TOTAL LOGS</div>
+          </div>
+          <div class="stat-card teal" style="padding:12px">
+            <div class="stat-num" style="font-size:1.6rem" id="m-active">0</div>
+            <div class="stat-label">ACTIVE AWAY</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🗺️ MIGRATION RECORDS</div>
+        <div class="migration-list" id="migration-list">
+          <div class="empty-state">
+            <div class="empty-icon">🗺️</div>
+            <div class="empty-text">No migration records yet.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ COMPETENCY ═══════════ -->
+    <div class="page" id="page-competency">
+      <div class="section-header">
+        <div class="section-title">COMPETENCY <span>TRACKER</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🎯 SELECT STUDENT</div>
+        <select id="comp-student-select" onchange="loadCompetency()" style="width:100%;background:rgba(10,30,53,0.8);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--white);font-family:var(--font-body);font-size:0.9rem;outline:none">
+          <option value="">-- Select a student --</option>
+        </select>
+      </div>
+
+      <div id="comp-content">
+        <div class="empty-state">
+          <div class="empty-icon">📚</div>
+          <div class="empty-text">Select a student to view & update competencies.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ ANALYTICS ═══════════ -->
+    <div class="page" id="page-analytics">
+      <div class="section-title" style="margin-bottom:16px">ANALYTICS <span class="text-teal">& INSIGHTS</span></div>
+
+      <div class="card">
+        <div class="card-title">🔴 DROPOUT RISK ANALYSIS</div>
+        <div class="risk-meter" id="risk-meter">
+          <div class="text-muted">No data yet. Add students to see analytics.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📊 DISTRICT-WISE DISTRIBUTION</div>
+        <div id="district-chart">
+          <div class="text-muted">No district data yet.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📈 CLASS-WISE BREAKDOWN</div>
+        <div id="class-chart">
+          <div class="text-muted">No class data yet.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📋 LEARNING LEVEL DISTRIBUTION</div>
+        <div id="fln-chart">
+          <div class="text-muted">No FLN data yet.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ NOTES ═══════════ -->
+    <div class="page" id="page-notes">
+      <div class="section-header">
+        <div class="section-title">TEACHER <span>NOTES</span></div>
+        <button class="btn btn-primary btn-sm" onclick="document.getElementById('modal-note').classList.add('open')">➕ Note</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🔖 BOOKMARKS & NOTES</div>
+        <div id="notes-list">
+          <div class="empty-state">
+            <div class="empty-icon">📝</div>
+            <div class="empty-text">No notes yet. Add observations and bookmarks.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ SETTINGS ═══════════ -->
+    <div class="page" id="page-settings">
+      <div class="section-title" style="margin-bottom:16px">SETTINGS <span class="text-teal">& PROFILE</span></div>
+
+      <!-- Author Profile -->
+      <div class="card">
+        <div class="card-title">👤 AUTHOR PROFILE</div>
+        <div class="author-card" style="margin-bottom:0;padding:0;border:none;background:none">
+          <img src="author.jpg" class="author-photo" alt="Author" onerror="this.style.display='none'">
+          <div>
+            <div class="author-name">Mateen Yousuf</div>
+            <div class="author-role">Teacher – School Education Dept J&K</div>
+            <div class="author-dept">Invisible Learners PWA v1.0</div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div style="font-size:0.78rem;color:var(--mist);line-height:1.7">
+          This offline-first Progressive Web App tracks seasonal and migrant students to ensure educational continuity. Built for low-connectivity J&K environments with PARAKH/FLN competency alignment.
+        </div>
+      </div>
+
+      <!-- App Settings -->
+      <div class="card">
+        <div class="card-title">⚙️ APP PREFERENCES</div>
+        <div class="settings-item">
+          <div class="settings-icon">🌐</div>
+          <div class="settings-info">
+            <div class="settings-name">Auto Sync</div>
+            <div class="settings-desc">Sync when internet available</div>
+          </div>
+          <div class="toggle-switch on" id="toggle-autosync" onclick="toggleSetting(this)"></div>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon">🔔</div>
+          <div class="settings-info">
+            <div class="settings-name">At-Risk Alerts</div>
+            <div class="settings-desc">Notify for dropout-risk students</div>
+          </div>
+          <div class="toggle-switch on" id="toggle-alerts" onclick="toggleSetting(this)"></div>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon">🌙</div>
+          <div class="settings-info">
+            <div class="settings-name">Dark Mode</div>
+            <div class="settings-desc">Always enabled (battery-friendly)</div>
+          </div>
+          <div class="toggle-switch on" style="pointer-events:none;opacity:0.5"></div>
+        </div>
+      </div>
+
+      <!-- DATA MANAGEMENT -->
+      <div class="card">
+        <div class="card-title">💾 DATA MANAGEMENT</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <button class="btn btn-outline btn-full" onclick="exportData()">📤 Export All Data (JSON)</button>
+          <button class="btn btn-outline btn-full" onclick="document.getElementById('import-file').click()">📥 Import Data</button>
+          <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+          <button class="btn btn-danger btn-full" onclick="clearAllData()">🗑️ Clear All Data</button>
+        </div>
+      </div>
+
+      <!-- APP INFO -->
+      <div class="card">
+        <div class="card-title">ℹ️ APP INFORMATION</div>
+        <div style="font-size:0.82rem;line-height:2;color:var(--mist)">
+          <div>Version: <span class="text-teal">1.0.0</span></div>
+          <div>Build: <span class="text-teal">PWA + Offline-First</span></div>
+          <div>Storage: <span class="text-teal">localStorage (Local Only)</span></div>
+          <div>Framework: <span class="text-teal">Vanilla HTML/CSS/JS</span></div>
+          <div>Author: <span class="text-gold">Mateen Yousuf</span></div>
+          <div>Dept: <span class="text-teal">School Education Dept J&K</span></div>
+        </div>
+        <div class="divider"></div>
+        <div style="font-size:0.75rem;color:var(--mist)">
+          💡 To install: Tap the browser menu → "Add to Home Screen" or look for the Install banner at the top.
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" data-tab="dashboard">
+      <span class="icon">📊</span>Home
+    </button>
+    <button class="bnav-btn" data-tab="students">
+      <span class="icon">👨‍🎓</span>Students
+    </button>
+    <button class="bnav-btn" data-tab="add-student">
+      <span class="icon" style="width:44px;height:44px;background:linear-gradient(135deg,var(--teal),var(--teal2));border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;margin-top:-18px;box-shadow:0 4px 20px rgba(0,191,165,0.5)">➕</span>Add
+    </button>
+    <button class="bnav-btn" data-tab="migration">
+      <span class="icon">🗺️</span>Migration
+    </button>
+    <button class="bnav-btn" data-tab="analytics">
+      <span class="icon">📈</span>Analytics
+    </button>
+  </nav>
+
+</div>
+
+<!-- ═══════════ MODALS ═══════════ -->
+
+<!-- STUDENT DETAIL MODAL -->
+<div class="modal-overlay" id="modal-student">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('modal-student')">✕</button>
+    <div id="modal-student-content"></div>
+  </div>
+</div>
+
+<!-- MIGRATION LOG MODAL -->
+<div class="modal-overlay" id="modal-migration">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('modal-migration')">✕</button>
+    <div class="modal-title">🗺️ LOG MIGRATION</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Student *</label>
+        <select id="m-student" style="width:100%;background:rgba(10,30,53,0.8);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--white);font-family:var(--font-body);outline:none">
+          <option value="">Select student</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>From (Origin)</label>
+          <input type="text" id="m-from" placeholder="e.g. Srinagar">
+        </div>
+        <div class="form-group">
+          <label>To (Destination)</label>
+          <input type="text" id="m-to" placeholder="e.g. Jammu / Outside J&K">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Departure Date</label>
+          <input type="date" id="m-date">
+        </div>
+        <div class="form-group">
+          <label>Expected Return</label>
+          <input type="date" id="m-return">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Reason</label>
+        <select id="m-reason" style="width:100%;background:rgba(10,30,53,0.8);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--white);font-family:var(--font-body);outline:none">
+          <option>Seasonal Migration (Labour)</option>
+          <option>Family Relocation</option>
+          <option>Medical</option>
+          <option>Nomadic / Gujjar-Bakerwal</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-full mt-2" onclick="saveMigration()">💾 SAVE LOG</button>
+  </div>
+</div>
+
+<!-- NOTE MODAL -->
+<div class="modal-overlay" id="modal-note">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('modal-note')">✕</button>
+    <div class="modal-title">📝 ADD NOTE</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Student (optional)</label>
+        <select id="n-student" style="width:100%;background:rgba(10,30,53,0.8);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--white);font-family:var(--font-body);outline:none">
+          <option value="">General Note</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Note / Observation *</label>
+        <textarea id="n-text" rows="3" placeholder="Write your observation…" style="width:100%;background:rgba(10,30,53,0.8);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--white);font-family:var(--font-body);outline:none;resize:vertical"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Type</label>
+        <select id="n-type" style="width:100%;background:rgba(10,30,53,0.8);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--white);font-family:var(--font-body);outline:none">
+          <option>Observation</option>
+          <option>Bookmark</option>
+          <option>Follow-up Required</option>
+          <option>Parent Contacted</option>
+          <option>Intervention Done</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-full mt-2" onclick="saveNote()">💾 SAVE NOTE</button>
+  </div>
+</div>
+
+<!-- QR MODAL -->
+<div class="modal-overlay" id="modal-qr">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('modal-qr')">✕</button>
+    <div class="modal-title">📱 STUDENT QR CODE</div>
+    <div class="qr-container">
+      <div id="qr-output"></div>
+      <div id="qr-student-name" style="font-family:var(--font-head);font-size:1rem;color:var(--teal)"></div>
+      <div id="qr-student-id" style="font-size:0.75rem;color:var(--mist)"></div>
+      <button class="btn btn-outline btn-sm" onclick="printQR()">🖨️ Print QR</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════ STORAGE HELPERS ═══════
+const DB = {
+  get: (k) => { try { return JSON.parse(localStorage.getItem('il_'+k)) || []; } catch { return []; } },
+  set: (k, v) => { try { localStorage.setItem('il_'+k, JSON.stringify(v)); } catch(e) { showToast('⚠️ Storage full!'); } },
+  getObj: (k) => { try { return JSON.parse(localStorage.getItem('il_'+k)) || {}; } catch { return {}; } },
+  setObj: (k, v) => { try { localStorage.setItem('il_'+k, JSON.stringify(v)); } catch(e) {} }
+};
+
+// ═══════ STATE ═══════
+let students = DB.get('students');
+let migrations = DB.get('migrations');
+let notes = DB.get('notes');
+let competencies = DB.getObj('competencies');
+let settings = DB.getObj('settings');
+let syncQueue = DB.get('syncQueue');
+let deferredPrompt = null;
+let currentStudentId = null;
+
+// ═══════ UUID ═══════
+function genId() {
+  return 'STU-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
+}
+function genMigId() {
+  return 'MIG-' + Date.now().toString(36).toUpperCase();
+}
+
+// ═══════ SPLASH ═══════
+setTimeout(() => {
+  document.getElementById('splash').classList.add('hide');
+  setTimeout(() => document.getElementById('splash').remove(), 700);
+  initApp();
+}, 2500);
+
+function initApp() {
+  document.getElementById('s-id').value = genId();
+  renderAll();
+  updateOnlineStatus();
+  populateStudentSelects();
+}
+
+// ═══════ TABS ═══════
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn, .bnav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.toggle('active', p.id === 'page-' + tab);
+  });
+  if (tab === 'competency') populateCompSelect();
+  if (tab === 'analytics') renderAnalytics();
+  if (tab === 'notes') renderNotes();
+  if (tab === 'migration') { renderMigration(); populateMigSelect(); }
+}
+document.querySelectorAll('[data-tab]').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+// ═══════ RENDER ALL ═══════
+function renderAll() {
+  renderDashboard();
+  renderStudents();
+  updateBadge();
+}
+
+function renderDashboard() {
+  const total = students.length;
+  const migrated = students.filter(s => s.status === 'migrated').length;
+  const atrisk = students.filter(s => s.status === 'atrisk').length;
+  const returned = students.filter(s => s.status === 'returned').length;
+
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-migrated').textContent = migrated;
+  document.getElementById('stat-atrisk').textContent = atrisk;
+  document.getElementById('stat-returned').textContent = returned;
+  document.getElementById('unsync-count').textContent = syncQueue.length;
+
+  // AT-RISK ALERTS
+  const atRiskStudents = students.filter(s => s.status === 'atrisk');
+  const alertList = document.getElementById('alert-list');
+  if (atRiskStudents.length === 0) {
+    alertList.innerHTML = `<div class="empty-state"><div class="empty-icon">✅</div><div class="empty-text">No at-risk students detected</div></div>`;
+  } else {
+    alertList.innerHTML = atRiskStudents.slice(0,5).map(s => `
+      <div class="alert-item">
+        <div class="alert-icon">⚠️</div>
+        <div>
+          <div class="alert-name">${s.name}</div>
+          <div class="alert-reason">${s.class || 'N/A'} · ${s.school || 'Unknown School'}</div>
+        </div>
+        <div class="alert-badge">AT-RISK</div>
+      </div>
+    `).join('');
+  }
+
+  // RECENT ACTIVITY
+  const recent = [...students].sort((a,b) => (b.createdAt||0)-(a.createdAt||0)).slice(0,3);
+  const actList = document.getElementById('activity-list');
+  if (recent.length === 0) {
+    actList.innerHTML = `<div class="text-muted">No recent activity yet.</div>`;
+  } else {
+    actList.innerHTML = recent.map(s => `
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+        <span style="font-size:1.2rem">${s.status==='atrisk'?'⚠️':s.status==='migrated'?'🚌':s.status==='returned'?'🏠':'✅'}</span>
+        <div>
+          <div style="font-weight:600;font-size:0.87rem">${s.name}</div>
+          <div class="text-muted" style="font-size:0.72rem">${statusLabel(s.status)} · ${new Date(s.createdAt).toLocaleDateString()}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+  const lsLabel = localStorage.getItem('il_lastSync');
+  document.getElementById('last-sync-label').textContent = lsLabel ? 'Last sync: ' + new Date(lsLabel).toLocaleString() : 'Last sync: Never';
+}
+
+function statusLabel(s) {
+  return {present:'Present',migrated:'Migrated',atrisk:'At-Risk',returned:'Returned'}[s] || s;
+}
+
+function updateBadge() {
+  document.getElementById('badge-count').textContent = students.length;
+}
+
+// ═══════ RENDER STUDENTS ═══════
+function renderStudents() {
+  const q = document.getElementById('student-search').value.toLowerCase();
+  const fs = document.getElementById('filter-status').value;
+  let list = students.filter(s => {
+    const match = !q || s.name.toLowerCase().includes(q) || (s.id||'').toLowerCase().includes(q) || (s.school||'').toLowerCase().includes(q);
+    const filt = !fs || s.status === fs;
+    return match && filt;
+  });
+  const el = document.getElementById('student-list');
+  if (list.length === 0) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">👨‍🎓</div><div class="empty-text">No students found.</div></div>`;
+    return;
+  }
+  el.innerHTML = list.map(s => `
+    <div class="student-card" onclick="openStudent('${s.id}')">
+      <div class="student-avatar">${(s.name||'?')[0].toUpperCase()}</div>
+      <div class="student-info">
+        <div class="student-name">${s.name}</div>
+        <div class="student-meta">${s.id} · ${s.class||''} · ${s.district||''}${s.school?' · '+s.school:''}</div>
+      </div>
+      <div class="student-status status-${s.status||'present'}">${statusLabel(s.status||'present')}</div>
+    </div>
+  `).join('');
+}
+
+// ═══════ SAVE STUDENT ═══════
+function saveStudent() {
+  const name = document.getElementById('s-name').value.trim();
+  if (!name) { showToast('⚠️ Please enter student name'); return; }
+  const student = {
+    id: document.getElementById('s-id').value || genId(),
+    name, age: document.getElementById('s-age').value,
+    gender: document.getElementById('s-gender').value,
+    class: document.getElementById('s-class').value,
+    father: document.getElementById('s-father').value,
+    mother: document.getElementById('s-mother').value,
+    phone: document.getElementById('s-phone').value,
+    school: document.getElementById('s-school').value,
+    district: document.getElementById('s-district').value,
+    block: document.getElementById('s-block').value,
+    status: document.getElementById('s-status').value,
+    fln: document.getElementById('s-fln').value,
+    notes: document.getElementById('s-notes').value,
+    createdAt: Date.now()
+  };
+  students.push(student);
+  DB.set('students', students);
+  syncQueue.push({type:'student',data:student,ts:Date.now()});
+  DB.set('syncQueue', syncQueue);
+  showToast('✅ Student saved: ' + name);
+  clearStudentForm();
+  renderAll();
+  populateStudentSelects();
+  switchTab('students');
+}
+
+function clearStudentForm() {
+  ['s-name','s-age','s-father','s-mother','s-phone','s-school','s-block','s-notes'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  ['s-gender','s-class','s-district','s-status','s-fln'].forEach(id => {
+    document.getElementById(id).selectedIndex = 0;
+  });
+  document.getElementById('s-id').value = genId();
+}
+
+// ═══════ STUDENT DETAIL MODAL ═══════
+function openStudent(id) {
+  const s = students.find(st => st.id === id);
+  if (!s) return;
+  currentStudentId = id;
+  const comp = competencies[id] || {};
+  const migs = migrations.filter(m => m.studentId === id);
+  document.getElementById('modal-student-content').innerHTML = `
+    <div class="modal-title" style="margin-bottom:8px">${s.name}</div>
+    <div class="flex-row" style="margin-bottom:16px">
+      <span class="student-status status-${s.status||'present'}">${statusLabel(s.status||'present')}</span>
+      <span class="tag">${s.class||'No Class'}</span>
+      ${s.fln ? `<span class="level-pill level-fln">${s.fln}</span>` : ''}
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.82rem;margin-bottom:14px">
+      <div><span style="color:var(--teal)">ID:</span> ${s.id}</div>
+      <div><span style="color:var(--teal)">Age:</span> ${s.age||'—'}</div>
+      <div><span style="color:var(--teal)">Gender:</span> ${s.gender||'—'}</div>
+      <div><span style="color:var(--teal)">District:</span> ${s.district||'—'}</div>
+      <div><span style="color:var(--teal)">School:</span> ${s.school||'—'}</div>
+      <div><span style="color:var(--teal)">Block:</span> ${s.block||'—'}</div>
+      <div><span style="color:var(--teal)">Father:</span> ${s.father||'—'}</div>
+      <div><span style="color:var(--teal)">Mother:</span> ${s.mother||'—'}</div>
+      <div><span style="color:var(--teal)">Phone:</span> ${s.phone||'—'}</div>
+    </div>
+    ${s.notes ? `<div class="note-item" style="margin-bottom:12px"><div class="note-text">${s.notes}</div></div>` : ''}
+    ${migs.length > 0 ? `
+      <div style="color:var(--teal);font-size:0.8rem;font-weight:600;letter-spacing:1px;margin-bottom:8px">MIGRATION HISTORY</div>
+      ${migs.map(m => `
+        <div class="migration-item" style="margin-bottom:6px">
+          <span>🚌</span>
+          <div class="migration-route">${m.from} <span class="migration-arrow">→</span> ${m.to}</div>
+          <div class="migration-date">${m.date||''}</div>
+        </div>
+      `).join('')}
+    ` : ''}
+    <div class="divider"></div>
+    <div class="flex-row">
+      <button class="btn btn-primary btn-sm" onclick="showQR('${id}')">📱 QR Code</button>
+      <button class="btn btn-outline btn-sm" onclick="changeStatus('${id}')">🔄 Status</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteStudent('${id}')">🗑️ Delete</button>
+    </div>
+  `;
+  document.getElementById('modal-student').classList.add('open');
+}
+
+function changeStatus(id) {
+  const s = students.find(st => st.id === id);
+  if (!s) return;
+  const statuses = ['present','migrated','returned','atrisk'];
+  const cur = statuses.indexOf(s.status||'present');
+  s.status = statuses[(cur+1) % statuses.length];
+  DB.set('students', students);
+  showToast(`Status → ${statusLabel(s.status)}`);
+  closeModal('modal-student');
+  renderAll();
+}
+
+function deleteStudent(id) {
+  if (!confirm('Delete this student? This cannot be undone.')) return;
+  students = students.filter(s => s.id !== id);
+  DB.set('students', students);
+  closeModal('modal-student');
+  showToast('🗑️ Student deleted');
+  renderAll();
+  populateStudentSelects();
+}
+
+// ═══════ QR CODE ═══════
+function showQR(id) {
+  const s = students.find(st => st.id === id);
+  if (!s) return;
+  closeModal('modal-student');
+  const data = JSON.stringify({ id: s.id, name: s.name, school: s.school, class: s.class, district: s.district });
+  const size = 160;
+  const qrEl = document.getElementById('qr-output');
+  qrEl.innerHTML = generateQRSVG(data, size);
+  document.getElementById('qr-student-name').textContent = s.name;
+  document.getElementById('qr-student-id').textContent = s.id;
+  document.getElementById('modal-qr').classList.add('open');
+}
+
+function generateQRSVG(text, size) {
+  // Simple visual QR-like pattern for offline use
+  const cells = 21;
+  const cs = size / cells;
+  // Deterministic pseudo-random from text
+  let hash = 0;
+  for (let i = 0; i < text.length; i++) { hash = ((hash << 5) - hash) + text.charCodeAt(i); hash |= 0; }
+  let svg = `<svg width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">`;
+  svg += `<rect width="${size}" height="${size}" fill="white"/>`;
+  // Finder patterns (corners)
+  const drawFinder = (ox, oy) => {
+    svg += `<rect x="${ox*cs}" y="${oy*cs}" width="${7*cs}" height="${7*cs}" fill="black"/>`;
+    svg += `<rect x="${(ox+1)*cs}" y="${(oy+1)*cs}" width="${5*cs}" height="${5*cs}" fill="white"/>`;
+    svg += `<rect x="${(ox+2)*cs}" y="${(oy+2)*cs}" width="${3*cs}" height="${3*cs}" fill="black"/>`;
+  };
+  drawFinder(0,0); drawFinder(14,0); drawFinder(0,14);
+  // Data cells
+  for (let r = 0; r < cells; r++) {
+    for (let c = 0; c < cells; c++) {
+      if ((r<8&&c<8)||(r<8&&c>12)||(r>12&&c<8)) continue;
+      const v = (hash ^ (r*317+c*521)) & 1;
+      if (v) svg += `<rect x="${c*cs}" y="${r*cs}" width="${cs}" height="${cs}" fill="black"/>`;
+    }
+  }
+  svg += '</svg>';
+  return svg;
+}
+
+function printQR() {
+  const win = window.open('', '_blank');
+  win.document.write(`<html><body>${document.getElementById('qr-output').innerHTML}</body></html>`);
+  win.print(); win.close();
+}
+
+// ═══════ MIGRATION ═══════
+function populateMigSelect() {
+  const sel = document.getElementById('m-student');
+  sel.innerHTML = '<option value="">Select student</option>' + students.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+}
+
+function saveMigration() {
+  const sid = document.getElementById('m-student').value;
+  if (!sid) { showToast('⚠️ Select a student'); return; }
+  const from = document.getElementById('m-from').value.trim() || 'Unknown';
+  const to = document.getElementById('m-to').value.trim() || 'Unknown';
+  const mig = {
+    id: genMigId(),
+    studentId: sid,
+    studentName: students.find(s=>s.id===sid)?.name || '',
+    from, to,
+    date: document.getElementById('m-date').value,
+    returnDate: document.getElementById('m-return').value,
+    reason: document.getElementById('m-reason').value,
+    createdAt: Date.now()
+  };
+  // Update student status
+  const st = students.find(s => s.id === sid);
+  if (st) { st.status = 'migrated'; DB.set('students', students); }
+  migrations.push(mig);
+  DB.set('migrations', migrations);
+  syncQueue.push({type:'migration',data:mig,ts:Date.now()});
+  DB.set('syncQueue', syncQueue);
+  closeModal('modal-migration');
+  showToast('✅ Migration logged');
+  renderAll();
+  renderMigration();
+}
+
+function renderMigration() {
+  document.getElementById('m-total').textContent = migrations.length;
+  document.getElementById('m-active').textContent = migrations.filter(m => !m.returnDate || new Date(m.returnDate) > new Date()).length;
+  const el = document.getElementById('migration-list');
+  if (migrations.length === 0) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">🗺️</div><div class="empty-text">No migration records yet.</div></div>`;
+    return;
+  }
+  el.innerHTML = [...migrations].reverse().map(m => `
+    <div class="migration-item">
+      <span>🚌</span>
+      <div class="migration-route">
+        <div style="font-weight:600;font-size:0.85rem">${m.studentName}</div>
+        <div style="font-size:0.78rem;color:var(--mist)">${m.from} <span class="migration-arrow">→</span> ${m.to}</div>
+        <div style="font-size:0.72rem;color:rgba(176,190,197,0.5)">${m.reason||''}</div>
+      </div>
+      <div style="text-align:right">
+        <div class="migration-date">${m.date||'?'}</div>
+        ${m.returnDate?`<div style="font-size:0.68rem;color:var(--teal)">↩ ${m.returnDate}</div>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ═══════ COMPETENCY ═══════
+const SUBJECTS = [
+  {id:'math',icon:'🔢',name:'Mathematics',levels:['FLN','Preparatory','Middle']},
+  {id:'science',icon:'🔬',name:'Science',levels:['FLN','Preparatory','Middle']},
+  {id:'hindi',icon:'📖',name:'Hindi',levels:['FLN','Preparatory','Middle']},
+  {id:'urdu',icon:'✍️',name:'Urdu',levels:['FLN','Preparatory','Middle']},
+  {id:'english',icon:'🔤',name:'English',levels:['FLN','Preparatory','Middle']},
+  {id:'evs',icon:'🌿',name:'EVS/SST',levels:['FLN','Preparatory','Middle']}
+];
+
+function populateCompSelect() {
+  const sel = document.getElementById('comp-student-select');
+  sel.innerHTML = '<option value="">-- Select a student --</option>' + students.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+}
+
+function loadCompetency() {
+  const sid = document.getElementById('comp-student-select').value;
+  const el = document.getElementById('comp-content');
+  if (!sid) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">📚</div><div class="empty-text">Select a student to view competencies.</div></div>`;
+    return;
+  }
+  const comp = competencies[sid] || {};
+  const s = students.find(st => st.id === sid);
+  let html = `<div class="card"><div class="card-title">📚 SUBJECT COMPETENCIES – ${s?.name||''}</div><div class="subject-grid">`;
+  SUBJECTS.forEach(sub => {
+    const c = comp[sub.id] || {level:'FLN',mastery:0};
+    html += `
+      <div class="subject-card" onclick="editCompetency('${sid}','${sub.id}')">
+        <div class="subject-icon">${sub.icon}</div>
+        <div class="subject-name">${sub.name}</div>
+        <div class="subject-level">${c.level||'FLN'}</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${(c.mastery||0)*100}%"></div></div>
+        <div style="font-size:0.7rem;color:var(--mist);margin-top:4px">${Math.round((c.mastery||0)*100)}% Mastery</div>
+      </div>
+    `;
+  });
+  html += '</div></div>';
+  // Chapter progress
+  html += `<div class="card"><div class="card-title">📋 CHAPTER PROGRESS</div><div class="chapter-list" id="chapter-list-${sid}">`;
+  const chapters = comp.chapters || [];
+  const stdChaps = ['Chapter 1','Chapter 2','Chapter 3','Chapter 4','Chapter 5','Chapter 6','Chapter 7','Chapter 8'];
+  stdChaps.forEach((ch, i) => {
+    const done = chapters.includes(i);
+    html += `
+      <div class="chapter-item">
+        <div class="chapter-check ${done?'done':''}" onclick="toggleChapter('${sid}',${i})" id="chap-${sid}-${i}">${done?'✓':''}</div>
+        <div class="chapter-name">${ch}</div>
+        ${done?`<div class="chapter-date" style="font-size:0.7rem;color:var(--teal)">Done</div>`:''}
+      </div>
+    `;
+  });
+  html += '</div></div>';
+  el.innerHTML = html;
+}
+
+function editCompetency(sid, subId) {
+  const comp = competencies[sid] || {};
+  const sub = SUBJECTS.find(s => s.id === subId);
+  const c = comp[subId] || {level:'FLN', mastery:0};
+  const levels = ['FLN','Preparatory','Middle'];
+  const curIdx = levels.indexOf(c.level||'FLN');
+  const newLevel = levels[(curIdx+1) % levels.length];
+  const newMastery = Math.min(1, (c.mastery||0) + 0.2);
+  if (!competencies[sid]) competencies[sid] = {};
+  competencies[sid][subId] = {level: newLevel, mastery: parseFloat(newMastery.toFixed(1))};
+  DB.setObj('competencies', competencies);
+  showToast(`📚 ${sub.name}: ${newLevel} (${Math.round(newMastery*100)}%)`);
+  loadCompetency();
+}
+
+function toggleChapter(sid, idx) {
+  if (!competencies[sid]) competencies[sid] = {};
+  const chapters = competencies[sid].chapters || [];
+  const pos = chapters.indexOf(idx);
+  if (pos === -1) chapters.push(idx); else chapters.splice(pos,1);
+  competencies[sid].chapters = chapters;
+  DB.setObj('competencies', competencies);
+  loadCompetency();
+}
+
+// ═══════ ANALYTICS ═══════
+function renderAnalytics() {
+  // Risk meter
+  const total = students.length;
+  if (total === 0) return;
+  const atrisk = students.filter(s=>s.status==='atrisk').length;
+  const migrated = students.filter(s=>s.status==='migrated').length;
+  const returned = students.filter(s=>s.status==='returned').length;
+  const present = students.filter(s=>s.status==='present').length;
+
+  const riskEl = document.getElementById('risk-meter');
+  riskEl.innerHTML = `
+    <div class="risk-item">
+      <div class="risk-label">At-Risk</div>
+      <div class="risk-bar-wrap"><div class="risk-fill risk-high" style="width:${total?atrisk/total*100:0}%"></div></div>
+      <div class="risk-val text-danger">${atrisk}</div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-label">Migrated Away</div>
+      <div class="risk-bar-wrap"><div class="risk-fill risk-med" style="width:${total?migrated/total*100:0}%"></div></div>
+      <div class="risk-val text-gold">${migrated}</div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-label">Returned</div>
+      <div class="risk-bar-wrap"><div class="risk-fill risk-low" style="width:${total?returned/total*100:0}%"></div></div>
+      <div class="risk-val text-teal">${returned}</div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-label">Present</div>
+      <div class="risk-bar-wrap"><div class="risk-fill" style="width:${total?present/total*100:0}%;background:var(--success)"></div></div>
+      <div class="risk-val" style="color:var(--success)">${present}</div>
+    </div>
+  `;
+
+  // District chart
+  const districts = {};
+  students.forEach(s => { if (s.district) districts[s.district] = (districts[s.district]||0)+1; });
+  const maxD = Math.max(...Object.values(districts), 1);
+  const distEl = document.getElementById('district-chart');
+  if (Object.keys(districts).length === 0) { distEl.innerHTML = '<div class="text-muted">No district data yet.</div>'; }
+  else {
+    distEl.innerHTML = Object.entries(districts).sort((a,b)=>b[1]-a[1]).map(([d,n]) => `
+      <div class="risk-item">
+        <div class="risk-label" style="font-size:0.78rem">${d}</div>
+        <div class="risk-bar-wrap"><div class="risk-fill" style="width:${n/maxD*100}%;background:var(--teal)"></div></div>
+        <div class="risk-val text-teal">${n}</div>
+      </div>
+    `).join('');
+  }
+
+  // Class chart
+  const classes = {};
+  students.forEach(s => { if (s.class) classes[s.class] = (classes[s.class]||0)+1; });
+  const maxC = Math.max(...Object.values(classes),1);
+  const classEl = document.getElementById('class-chart');
+  if (Object.keys(classes).length === 0) { classEl.innerHTML = '<div class="text-muted">No class data yet.</div>'; }
+  else {
+    classEl.innerHTML = Object.entries(classes).sort().map(([c,n]) => `
+      <div class="risk-item">
+        <div class="risk-label" style="font-size:0.78rem">${c}</div>
+        <div class="risk-bar-wrap"><div class="risk-fill" style="width:${n/maxC*100}%;background:var(--gold)"></div></div>
+        <div class="risk-val text-gold">${n}</div>
+      </div>
+    `).join('');
+  }
+
+  // FLN chart
+  const flns = {};
+  students.forEach(s => { if (s.fln) flns[s.fln] = (flns[s.fln]||0)+1; });
+  const maxF = Math.max(...Object.values(flns),1);
+  const flnEl = document.getElementById('fln-chart');
+  if (Object.keys(flns).length === 0) { flnEl.innerHTML = '<div class="text-muted">No FLN data yet.</div>'; }
+  else {
+    flnEl.innerHTML = Object.entries(flns).sort((a,b)=>b[1]-a[1]).map(([f,n]) => `
+      <div class="risk-item">
+        <div class="risk-label" style="font-size:0.72rem;min-width:160px">${f.substring(0,22)}</div>
+        <div class="risk-bar-wrap"><div class="risk-fill" style="width:${n/maxF*100}%;background:var(--success)"></div></div>
+        <div class="risk-val" style="color:var(--success)">${n}</div>
+      </div>
+    `).join('');
+  }
+}
+
+// ═══════ NOTES ═══════
+function populateStudentSelects() {
+  ['m-student','n-student','m-student'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const isNote = id === 'n-student';
+    el.innerHTML = (isNote ? '<option value="">General Note</option>' : '<option value="">Select student</option>') +
+      students.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+  });
+}
+
+function saveNote() {
+  const text = document.getElementById('n-text').value.trim();
+  if (!text) { showToast('⚠️ Enter note text'); return; }
+  const sid = document.getElementById('n-student').value;
+  const note = {
+    id: 'NOTE-' + Date.now(),
+    studentId: sid,
+    studentName: sid ? (students.find(s=>s.id===sid)?.name||'') : '',
+    text, type: document.getElementById('n-type').value,
+    createdAt: Date.now()
+  };
+  notes.push(note);
+  DB.set('notes', notes);
+  document.getElementById('n-text').value = '';
+  closeModal('modal-note');
+  showToast('📝 Note saved');
+  renderNotes();
+}
+
+function renderNotes() {
+  const el = document.getElementById('notes-list');
+  if (notes.length === 0) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">📝</div><div class="empty-text">No notes yet.</div></div>`;
+    return;
+  }
+  el.innerHTML = [...notes].reverse().map(n => `
+    <div class="note-item">
+      <div class="note-student">${n.studentName || '📌 General'} <span class="tag" style="font-size:0.65rem">${n.type}</span></div>
+      <div class="note-text">${n.text}</div>
+      <div class="note-date">${new Date(n.createdAt).toLocaleString()}</div>
+    </div>
+  `).join('');
+}
+
+// ═══════ SYNC ═══════
+function triggerSync() {
+  if (!navigator.onLine) { showToast('📡 Offline – sync pending'); return; }
+  document.getElementById('sync-bar').classList.add('syncing');
+  document.getElementById('sync-dot').className = 'sync-dot syncing';
+  document.getElementById('sync-label').textContent = 'Syncing…';
+  setTimeout(() => {
+    syncQueue = [];
+    DB.set('syncQueue', syncQueue);
+    localStorage.setItem('il_lastSync', new Date().toISOString());
+    document.getElementById('sync-bar').classList.remove('syncing');
+    document.getElementById('sync-dot').className = 'sync-dot';
+    document.getElementById('sync-label').textContent = 'Synced';
+    document.getElementById('unsync-count').textContent = '0';
+    document.getElementById('last-sync-label').textContent = 'Last sync: ' + new Date().toLocaleString();
+    showToast('☁️ Sync complete');
+  }, 1800);
+}
+
+function updateOnlineStatus() {
+  const dot = document.getElementById('sync-dot');
+  const label = document.getElementById('sync-label');
+  if (navigator.onLine) {
+    dot.className = 'sync-dot';
+    label.textContent = 'Online';
+  } else {
+    dot.className = 'sync-dot offline';
+    label.textContent = 'Offline';
+  }
+}
+window.addEventListener('online', () => { updateOnlineStatus(); showToast('🌐 Back online'); });
+window.addEventListener('offline', () => { updateOnlineStatus(); showToast('📴 Offline mode'); });
+
+// ═══════ MODALS ═══════
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+});
+
+// ═══════ SETTINGS ═══════
+function toggleSetting(el) { el.classList.toggle('on'); }
+
+function exportData() {
+  const data = { students, migrations, notes, competencies, exportedAt: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `invisible-learners-backup-${Date.now()}.json`;
+  a.click();
+  showToast('📤 Data exported');
+}
+
+function importData(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (data.students) { students = data.students; DB.set('students', students); }
+      if (data.migrations) { migrations = data.migrations; DB.set('migrations', migrations); }
+      if (data.notes) { notes = data.notes; DB.set('notes', notes); }
+      if (data.competencies) { competencies = data.competencies; DB.setObj('competencies', competencies); }
+      showToast('📥 Data imported successfully');
+      renderAll();
+    } catch { showToast('⚠️ Invalid file format'); }
+  };
+  reader.readAsText(file);
+}
+
+function clearAllData() {
+  if (!confirm('⚠️ This will delete ALL students and data. Are you absolutely sure?')) return;
+  if (!confirm('Last chance! Confirm data deletion?')) return;
+  students = []; migrations = []; notes = []; competencies = {}; syncQueue = [];
+  ['students','migrations','notes','competencies','syncQueue'].forEach(k => localStorage.removeItem('il_'+k));
+  showToast('🗑️ All data cleared');
+  renderAll();
+}
+
+// ═══════ TOAST ═══════
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ═══════ PWA INSTALL ═══════
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferredPrompt = e;
+  document.getElementById('install-banner').classList.add('show');
+});
+document.getElementById('install-btn').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  if (outcome === 'accepted') showToast('🎉 App installed!');
+  deferredPrompt = null;
+  document.getElementById('install-banner').classList.remove('show');
+});
+document.getElementById('close-banner').addEventListener('click', () => {
+  document.getElementById('install-banner').classList.remove('show');
+});
+
+// Register Service Worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js').then(() => {
+    console.log('SW registered');
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>

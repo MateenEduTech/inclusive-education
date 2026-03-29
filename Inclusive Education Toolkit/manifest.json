@@ -1,0 +1,22 @@
+{
+  "name": "Inclusive Education Toolkit – CWSN",
+  "short_name": "CWSN Toolkit",
+  "description": "Inclusive Education Toolkit for Children with Special Needs. Aligned with NEP 2020 and NCF 2023. Developed by Mateen Yousuf, Teacher – School Education Department, J&K.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1a6b3c",
+  "theme_color": "#1a6b3c",
+  "orientation": "portrait-primary",
+  "lang": "en",
+  "categories": ["education", "accessibility"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='80' fill='%231a6b3c'/><text x='256' y='330' font-size='240' text-anchor='middle'>📚</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "prefer_related_applications": false
+}

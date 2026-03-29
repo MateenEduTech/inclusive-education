@@ -1,0 +1,43 @@
+{
+  "name": "IncluLearn – Inclusive Education Toolkit",
+  "short_name": "IncluLearn",
+  "description": "AI-powered Inclusive Education Toolkit for CWSN, aligned with NEP 2020 and NCF 2023. Developed by Mateen Yousuf, Teacher, School Education Department J&K.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f2744",
+  "theme_color": "#1a3a5c",
+  "orientation": "portrait-primary",
+  "lang": "en-IN",
+  "categories": ["education", "accessibility"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Dyslexia Reading",
+      "short_name": "Reading",
+      "description": "Open the Dyslexia Reading Mode",
+      "url": "./index.html#page-dyslexia",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Visual Schedule",
+      "short_name": "Schedule",
+      "description": "Open the Daily Visual Schedule",
+      "url": "./index.html#page-schedule",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
